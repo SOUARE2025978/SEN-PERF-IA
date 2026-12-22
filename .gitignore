@@ -1,0 +1,43 @@
+# Configurations confidentielles
+.env
+.env.*
+.local_secret
+*.pem
+*.key
+
+# Bases de donnees
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.db
+*.sql
+
+# Environnements Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Sauvegardes et importations
+sauvegardes/
+.cache_imports/
+.imports_pending/
+media/
+uploads/
+exemples_8_formats/
+
+# Dependances
+*.whl
+
+# Fichiers temporaires
+*.log
+*.tmp
+*.bak
+*.zip
+
+# Editeurs
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

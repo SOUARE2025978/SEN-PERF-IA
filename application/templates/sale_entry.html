@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Nouvelle vente — SEN-PERF AI{% endblock %}
+{% block content %}
+<header class="pl-heading"><div><p class="pl-overline">{{ active_company.name }} · Ventes</p><h1>Enregistrer une vente</h1></div><a href="{% url 'sales_ledger' %}" class="btn">Journal des ventes</a></header>
+{% if not catalog %}<section class="decision-desk"><div><h2>Créez votre premier produit</h2><p>Indiquez son prix et son stock initial pour pouvoir enregistrer une vente.</p></div><a class="btn primary" href="{% url 'product_create' %}">Ajouter un produit</a></section>{% endif %}
+<form method="post" id="saleForm">{% csrf_token %}
+<div class="sale-layout"><div class="sale-fields"><section class="panel"><h2>Informations de la vente</h2>{{ form.non_field_errors }}<div class="sale-header-fields">{% for f in form %}<div class="sl-field"><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}</div></section>
+<section class="panel"><h2>Articles vendus</h2>{{ items.management_form }}{{ items.non_form_errors }}<div id="saleLines">{% for item in items %}{% include 'components/sale_line.html' %}{% endfor %}</div>
+<button type="button" class="btn secondary" id="addLine">+ Ajouter un article</button></section></div>
+<aside class="sale-ticket"><p class="pl-overline">Récapitulatif</p><h2>Total de la vente</h2><strong id="saleTotal" aria-live="polite">0 F CFA</strong><p id="saleCount"></p><p>La validation enregistre la vente et déduit les articles du stock.</p>
+<button type="submit" class="btn primary"{% if not catalog %} disabled{% endif %}>Valider la vente</button><p id="saleNotice" role="status"></p></aside></div></form>
+<template id="lineTemplate">{% include 'components/sale_line.html' with item=items.empty_form %}</template>
+{{ catalog|json_script:'sale-catalog' }}
+{% endblock %}{% block scripts %}<script defer src="{% static 'js/operations.js' %}?v=2"></script>{% endblock %}

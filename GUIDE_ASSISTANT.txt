@@ -1,0 +1,72 @@
+﻿SEN-PERF AI   /   Guide de l’assistant de pilotage
+
+Dans Assistant IA, commencez par « Analyser ma performance » ou choisissez une question.
+Le même moteur est disponible dans la bulle de discussion. Les chiffres restent rattachés
+à l’entreprise active et à la date de la réponse. Après un import, posez de nouveau
+la question pour obtenir un nouveau calcul. L’historique conserve la réponse d’origine.
+
+Comprendre les graphiques
+
+Le tableau de bord compare les ventes de la période choisie aux jours précédents
+de même durée. La légende donne les deux plages de dates. Les montants exacts sont
+accessibles au survol et dans le tableau sous la courbe. Vérifiez les jours sans
+vente dans le journal, car une absence de saisie peut ressembler à une baisse.
+Dans Ventes, les barres comparent les dates et l’anneau indique la part de chaque
+canal. Dans Données financières, partez du chiffre d’affaires et retranchez le coût
+des ventes, puis les dépenses. Le trait vertical indique le zéro.
+Dans Prévisions, les pointillés signalent les valeurs projetées. Consultez l’erreur
+sur les jours de test et vérifiez que la durée testée correspond à votre décision.
+
+Les liens sous les graphiques ouvrent une nouvelle discussion avec une question
+sur le graphique choisi. Votre historique reste accessible dans Discussions.
+
+Essai rapide avec deux périodes de ventes, leurs coûts et les dépenses
+
+• « Pourquoi mon résultat a-t-il baissé ? » L’assistant chiffre séparément les effets
+  du CA, du taux de marge brute et des dépenses. Les montants affichés sont arrondis
+  au franc. Les écarts comptables ne démontrent pas à eux seuls une cause commerciale.
+• « Et si le volume des ventes augmente de 10 % ? » Le panier, la gamme et le coût
+  moyen sont supposés constants. Poursuivez avec « Et à 5 % ? » dans la même discussion.
+• « Et si les prix de vente baissent de 3 % ? » Les quantités restent inchangées.
+• « Et si les coûts unitaires augmentent de 4 % ? » Les prix et volumes restent fixes.
+
+Ces simulations portent sur l’ensemble des ventes. Elles laissent les données intactes.
+Pour comparer les scénarios, repartez toujours du réalisé de la période sélectionnée.
+
+Questions à essayer
+
+1. Quelles sont mes priorités ?
+   Vérifiez la variation de marge brute et celle des dépenses. En cas de recul du
+   résultat, l’agent recherche notamment le canal qui a le plus perdu de marge.
+2. Quel est mon seuil de rentabilité ?
+   Estimation aux conditions observées. Le calcul suppose les dépenses constantes
+   et les coûts des ventes proportionnels. Il faut vérifier ces hypothèses.
+3. Et si je réduis les frais de transport de 10 % ?
+   Puis « Et à 15 % ? ». La simulation garde le même poste. Aucun montant n’est modifié.
+4. Quels clients relancer en priorité ?
+   La liste utilise les codes des acheteurs absents sur la période, classés selon leur
+   CA antérieur. Vérifiez les cycles d’achat et les achats anonymes avant de conclure.
+5. Quels produits génèrent le plus de marge brute ?
+   Le classement repose sur les coûts au moment de la vente. Une incohérence entre
+   une facture et ses lignes empêche le classement.
+6. Compare WhatsApp et le comptoir en marge brute.
+   Utilisez les noms des canaux enregistrés dans votre propre fichier.
+7. Que commander pour les 14 prochains jours ?
+   L’assistant utilise le rythme des ventes sur la période du tableau de bord.
+   Le besoin reste indicatif. Vérifiez les délais et les commandes déjà passées.
+8. Mes prévisions sont-elles fiables ?
+   Comparez la durée du test et l’horizon. La référence répète la dernière semaine.
+   Une faible erreur historique ne garantit pas les ventes futures.
+9. Compare octobre 2026 et novembre 2026.
+   Les deux mois sont ramenés au même nombre de jours depuis le premier du mois.
+
+Fonctionnement
+
+Le moteur local associe règles de langue et recherche de formulations proches par
+TF-IDF sur des exemples génériques en français. Il déclenche des calculs contrôlés
+dans Django. Il peut manquer une nuance. Relisez toujours les dates, le type de
+marge et les hypothèses. Affinez votre demande en nommant une période, un indicateur
+et une seule simulation. Les recommandations n’envoient aucun message aux clients
+et ne passent aucune commande.
+
+Pour Ollama, consultez GUIDE_OLLAMA.txt dans ce dossier.

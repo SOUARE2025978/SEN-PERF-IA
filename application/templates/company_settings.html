@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<div class="page-head company-card"><div><h1>Paramètres de l’entreprise</h1><p>Identifiant permanent · ENT-{{ active_company.pk }}</p></div></div><div class="panel narrow company-card"><form method="post" class="stack">{% csrf_token %}{{ form.as_p }}<button class="btn primary">Enregistrer</button></form></div>{% endblock %}

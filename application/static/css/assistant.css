@@ -1,0 +1,54 @@
+/* ===== Assistant : chatbot flottant et page conversationnelle (même composants) ===== */
+.ia-icone{width:1.5rem;height:1.5rem;display:block}
+.ia-log{display:flex;flex-direction:column;gap:.9rem}
+.ia-msg{max-width:100%;font-size:.92rem;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.ia-msg p{margin:0 0 .5rem}.ia-msg p:last-child{margin-bottom:0}.ia-msg ul{margin:.3rem 0 .5rem;padding-left:1.2rem}.ia-msg li{margin:.15rem 0}
+.ia-msg small{display:block;margin-top:.45rem;color:var(--muted);font-size:.74rem}
+.ia-user{align-self:flex-end;max-width:85%;padding:.55rem .85rem;border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--accent),var(--card) 90%);border:1px solid color-mix(in srgb,var(--accent),var(--card) 78%)}
+.ia-typing{display:flex;gap:4px;padding:.4rem 0}.ia-typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.5;animation:ia-point 1s infinite ease-in-out}
+.ia-typing span:nth-child(2){animation-delay:.15s}.ia-typing span:nth-child(3){animation-delay:.3s}
+@keyframes ia-point{0%,80%,100%{opacity:.25}40%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.ia-typing span{animation:none;opacity:.6}}
+.ia-error{padding:.55rem .8rem;border:1px solid var(--danger);border-radius:8px;font-size:.84rem;color:var(--danger);background:color-mix(in srgb,var(--danger),var(--card) 93%)}
+.ia-retry{margin-left:.4rem;border:0;background:none;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+.ia-composer{display:flex;align-items:flex-end;gap:.4rem;padding:.45rem .5rem .45rem .8rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ia-composer:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent),transparent 82%)}
+.ia-composer textarea{flex:1;min-width:0;max-height:160px;border:0!important;outline:0;resize:none;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.45;padding:.35rem 0;box-shadow:none!important;height:auto!important;min-height:0!important;max-width:none!important}
+.ia-envoyer,.ia-bouton{flex:none;display:grid;place-items:center;border:0;cursor:pointer;border-radius:10px;color:inherit;background:transparent}
+.ia-envoyer{width:36px;height:36px;background:var(--accent);color:#fff}.ia-envoyer:disabled{opacity:.45;cursor:default}
+.ia-envoyer svg,.ia-bouton svg{width:18px;height:18px}.ia-bouton{width:32px;height:32px;color:var(--muted)}.ia-bouton:hover{background:color-mix(in srgb,var(--ink),transparent 92%);color:var(--ink)}
+.ia-envoyer:focus-visible,.ia-bouton:focus-visible,.ia-fab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Chatbot flottant */
+.ia-widget{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60}
+.ia-fab{display:flex;align-items:center;gap:.5rem;height:48px;padding:0 1rem 0 .85rem;border:0;border-radius:24px;cursor:pointer;background:var(--accent);color:#fff;font:inherit;font-size:.86rem;font-weight:650;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.ia-fab:hover{filter:brightness(1.07)}
+.ia-fab[hidden],.ia-panneau[hidden]{display:none}
+.ia-panneau{display:flex;flex-direction:column;width:min(390px,calc(100vw - 24px));height:min(580px,calc(100dvh - 110px));border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,.22);overflow:hidden}
+.ia-widget[data-state=min] .ia-panneau{height:auto}.ia-widget[data-state=min] .ia-corps,.ia-widget[data-state=min] .ia-composer{display:none}
+.ia-entete{display:flex;align-items:center;gap:.3rem;padding:.6rem .6rem .6rem .8rem;border-bottom:1px solid var(--line);cursor:default}
+.ia-widget[data-state=min] .ia-entete{border-bottom:0}
+.ia-marque{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;margin-right:.3rem}.ia-marque .ia-icone{width:20px;height:20px}
+.ia-titre{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.ia-titre strong{font-size:.88rem}.ia-titre small{color:var(--muted);font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ia-corps{flex:1;min-height:0;overflow-y:auto;padding:.9rem}
+.ia-accueil{margin:0;color:var(--muted);font-size:.86rem;line-height:1.5}
+.ia-widget .ia-composer{margin:.6rem}
+@media(max-width:600px){.ia-widget{right:0;left:0;bottom:0}.ia-fab{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
+  .ia-panneau{width:100%;height:min(82dvh,640px);border-radius:14px 14px 0 0;border-width:1px 0 0}.ia-fab-label{display:none}.ia-fab{padding:0 .85rem}}
+
+/* Page Assistant */
+.ia-page{display:flex;flex-direction:column;min-height:calc(100dvh - 96px);max-width:780px;margin:0 auto}
+.ia-page-fil{flex:1;padding:1rem 0 1.5rem}
+.ia-page-accueil{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;min-height:38vh;text-align:center}
+.ia-page-accueil[hidden]{display:none}
+.ia-page-accueil h1{margin:0;font-size:1.5rem;font-weight:600;letter-spacing:-.02em}
+.ia-page-marque{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff}.ia-page-marque .ia-icone{width:28px;height:28px}
+.ia-page-log{padding-bottom:.5rem}
+.ia-page-bas{position:sticky;bottom:0;padding:.6rem 0 max(.8rem,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 78%,transparent)}
+.ia-page-composer{padding:.55rem .6rem .55rem .9rem;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.ia-page-composer textarea{font-size:.95rem}
+.ia-page-nouveau{order:3}
+.ia-page-note{margin:.45rem 0 0;text-align:center;color:var(--muted);font-size:.74rem}
+@media(max-width:820px){.ia-page{min-height:calc(100dvh - 80px)}.ia-page-accueil h1{font-size:1.3rem}}
+.ia-composer textarea:focus,.ia-composer textarea:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+.ia-user p{white-space:pre-wrap}

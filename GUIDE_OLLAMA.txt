@@ -1,0 +1,70 @@
+﻿SEN-PERF AI    /    Ollama sur votre ordinateur
+
+DÉMARRAGE SUR WINDOWS
+
+1. Extrayez toute l’archive dans un dossier accessible en écriture.
+   Utilisez Python 3.12 avec le lanceur py. Pour une mise à jour, sauvegardez votre
+   installation et votre base au préalable. Suivez ensuite LIRE_MOI.txt.
+2. Installez Ollama depuis https://ollama.com/download/windows et ouvrez-le.
+   Le programme et les poids du modèle ne sont pas inclus dans l’archive.
+3. Ouvrez CONFIGURER_OLLAMA.cmd et appuyez sur Entrée pour configurer le modèle.
+   Le programme liste les modèles disponibles sur cet ordinateur.
+   • Choix testé sur CPU : qwen2.5:1.5b (environ 1 Go à télécharger).
+   • Si vous avez déjà llama3.2:1b, vous pouvez saisir ce nom.
+   • Autre choix possible avec davantage de mémoire : qwen2.5:3b.
+   Entrez le nom choisi ou acceptez le choix affiché. Si nécessaire, confirmez
+   le téléchargement. Attendez « Test réussi ». Le premier démarrage peut être lent.
+   La préférence de modèle est propre au dossier. Le choix 0 coupe les appels au modèle.
+4. Double-cliquez sur OUVRIR.cmd. Gardez la fenêtre ouverte.
+5. Ouvrez Assistant IA. Le bas de la page affiche le modèle détecté.
+   Le serveur doit rester actif. SEN-PERF contacte uniquement 127.0.0.1:11434 pour
+   les appels du chat à Ollama. Aucun abonnement ou jeton API n’est demandé.
+   Avec plusieurs postes, le modèle doit être installé sur le PC qui exécute Django.
+   Internet sert aux installations et aux téléchargements. Les e-mails sortants
+   de l’application principale nécessitent toujours un service de messagerie.
+
+Pour garder vos données dans la durée, utilisez cette version dans votre propre dossier.
+La mise à jour ne contient aucune base utilisateur. Conservez votre .env, votre base,
+vos médias et votre .local_secret. La configuration de la messagerie reste distincte.
+Les éventuels anciens réglages Anthropic ne sont pas utilisés par le chat de cette version.
+
+ESSAI GUIDÉ
+
+• « Vérifie la qualité des données » contrôle les manques visibles et les imports.
+• « Analyser ma performance » compare la période du tableau de bord à la précédente.
+• « Quels produits génèrent le plus de marge brute ? » rapproche les lignes des factures.
+• « Quels clients relancer en priorité ? » classe les acheteurs absents par CA antérieur.
+• « Que commander pour les 14 prochains jours ? » propose des besoins à vérifier.
+• « Mes prévisions sont-elles fiables ? » présente les résultats du test disponible.
+• « Quel est le suivi de mes actions ? » compare les résultats des plans à leurs cibles.
+• « Que signifie la fidélisation ? » demande une explication générale.
+
+QUI FAIT QUOI ?
+
+Les contrôles et calculs de SEN-PERF fonctionnent même sans modèle. Sur une question
+complexe, Ollama peut sélectionner un calcul ou une question de contrôle à approfondir.
+Les calculs sont affichés dès qu’ils sont prêts. Une hypothèse et une méthode de
+vérification peuvent ensuite compléter le message, dans la même discussion.
+« Sélection Ollama » signifie que le modèle a choisi une piste préparée par l’application.
+Le délai dépend de la puissance de votre ordinateur et du chargement du modèle.
+La mention sous la réponse précise sa contribution. Django calcule les chiffres à partir
+des données et applique les droits. Le modèle ne passe aucune commande, ne contacte
+aucun client et ne modifie aucune vente. Les définitions usuelles viennent d’un lexique.
+Vérifiez les explications libres du modèle. Elles peuvent contenir des erreurs.
+Le menu du chat et la bulle flottante utilisent le même historique par compte et entreprise.
+Évitez de saisir des données de santé, des identifiants de connexion ou des secrets.
+En cas de panne, les calculs locaux restent disponibles. Si le modèle ne répond plus,
+rouvrez Ollama puis CONFIGURER_OLLAMA.cmd. Choisissez un modèle plus léger si nécessaire.
+
+PRÉVISIONS ÉTENDUES
+
+Après le premier lancement, fermez le serveur avec Ctrl+C, puis ouvrez
+INSTALLER_PREVISIONS.cmd pour ajouter XGBoost et Prophet via Internet. Relancez
+l’application. Sur le tableau de bord, choisissez 90 jours ou plus, puis Prévisions.
+Ouvrez « Comparer les modèles ». Le nombre de candidats varie selon l’historique,
+les dépendances disponibles et le nombre de jours utiles à chaque fenêtre.
+La régression, le profil hebdomadaire, la moyenne mobile, la répétition de la dernière
+semaine et la forêt aléatoire sont disponibles sans cette installation supplémentaire.
+Les candidats sont comparés sur des fenêtres chronologiques. Les derniers jours sont
+réservés au test de la méthode retenue. Une erreur élevée, un test court ou un changement
+brutal de rythme limite l’usage de la projection. Ne fondez pas un achat sur ce seul montant.

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}{% load senperf_format %}
+{% block title %}Prévisions des ventes — SEN-PERF AI{% endblock %}
+{% block chart_assets %}{% include 'components/graphiques.html' %}{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Prévisions des ventes</h1><p>Prévision actualisée automatiquement à chaque mise à jour des ventes.</p></div></header>
+{% if can_forecast %}<details class="follow-plan"><summary>Calendrier de fermeture de l’entreprise</summary>
+<form method="post">{% csrf_token %}<p>Une journée manquante interrompt la série, sauf si elle est déclarée fermée. Une vente enregistrée reste prioritaire. Cochez uniquement les jours habituellement fermés.</p>
+<div class="day-checks">{% for i,day in week %}<label><input type="checkbox" name="closed" value="{{ i }}" {% if i in active_company.closed_weekdays %}checked{% endif %}> {{ day }}</label>{% endfor %}</div>
+<label>Fermetures exceptionnelles, au format AAAA-MM-JJ, séparées par des virgules<input type="text" name="dates" value="{{ active_company.closed_dates|join:', ' }}"></label>
+<button class="btn primary" name="calendar" value="1">Enregistrer le calendrier</button></form></details>{% endif %}
+{% if followup %}<section class="follow-plan"><strong>Prévision et réalisation · {{ followup.n }} jours passés avec ventes</strong><p>Prévu {{ followup.estimated|fcfa }} · Réalisé {{ followup.actual|fcfa }} · Erreur moyenne absolue {{ followup.mae|fcfa }}. Les journées non renseignées sont exclues.</p></section>{% endif %}
+<div class="grid aside previsions-grille">
+  <section class="panel"><h2>Période à prévoir</h2>{% if can_forecast %}
+    <form method="post" class="stack" action="{% url 'predictions' %}">{% csrf_token %}{{ form.non_field_errors }}
+      {{ form.indicator.as_hidden }}{{ form.indicator.errors }}<label for="{{ form.horizon.id_for_label }}">À partir de demain</label>{{ form.horizon }}{{ form.horizon.errors }}
+      <button class="btn primary" type="submit">Actualiser la prévision</button>
+    </form>{% else %}<p>Consultez les calculs enregistrés par votre entreprise.</p>{% endif %}</section>
+  <section class="panel" aria-labelledby="titre-projection"><h2 id="titre-projection">Chiffre d’affaires prévu</h2>{% if result.indicative %}<p class="tag">Projection indicative · prudence</p>{% endif %}
+{% if result.rolling_windows %}<p>Choix du modèle sur {{ result.rolling_windows }} fenêtres de {{ result.rolling_width }} jours, avant le test final. Erreur absolue moyenne de validation de {{ result.rolling_mae|fcfa }}.</p>{% endif %}
+{% if result.models_compared and result.rolling_windows %}
+<details class="follow-plan"><summary>Comparer les modèles · {{ result.models_compared|length }} candidats</summary>
+<p>Erreur absolue moyenne par jour sur les fenêtres de validation, en F CFA. Le modèle retenu a ensuite été évalué sur une période indépendante.</p>
+{% for m in result.models_compared %}<p>{% if result.model_name == m.name %}<strong>Retenu · {{ m.name }}</strong>{% else %}{{ m.name }}{% endif %} · {% if m.rolling_mae != None %}{{ m.rolling_mae|fcfa }}{% else %}Validation incomplète{% endif %}</p>{% endfor %}
+<p>Les modèles disponibles dépendent de l’historique et des modules installés. XGBoost et Prophet exigent au moins 28 jours d’entraînement dans chaque fenêtre.</p></details>
+{% endif %}
+{% if intervals %}<details class="follow-plan"><summary>Fourchettes journalières indicatives</summary><p>Écart historique au quantile de 90 % des erreurs absolues du test. Cette bande ne garantit aucune couverture future et ne s’additionne pas.</p>{% for row,band in intervals %}<p>{{ row.0|date:'d/m/Y' }} · {{ band.0|fcfa }} à {{ band.1|fcfa }}</p>{% endfor %}</details>{% endif %}
+  {% if result.ok %}<div class="forecast-summary">
+    {% if window %}<span>Du {{ window.start|date:'d/m/Y' }} au {{ window.end|date:'d/m/Y' }}</span>{% endif %}
+    <strong>{{ result.projected_total|fcfa }}</strong>
+    {% if result.comparison_note %}<span>{% if result.estimated_change != None %}{{ result.estimated_change|pct }} · {% endif %}{{ result.comparison_note }}</span>{% endif %}
+  </div><div class="viz-meta"><div id="forecastLegend" class="viz-legend"></div><small id="forecastScale"></small></div><div id="forecastChart"  class="chart tall" role="img" aria-label="Ventes enregistrées et prévision quotidienne. Les montants sont aussi disponibles dans le tableau."></div>{% if not request.GET.calcul %}<a class="viz-link" href="{% url 'assistant' %}?lecture=prevision">Évaluer la fiabilité de la prévision ↗</a>{% endif %}
+  {% if result.test_start %}<p>Test indépendant du {{ result.test_start }} au {{ result.observed_until }} · {{ result.validation_days }} jours exclus du choix du modèle. Seules les fermetures déclarées sans vente sont comptées à zéro. Les autres jours manquants interrompent la série. Les ruptures et promotions futures restent inconnues. </p>
+  {% if result.tested_count %}<div class="test-chiffres">
+    <div>Erreur moyenne du modèle<b>{{ result.mae|fcfa }}</b></div>
+    <div>Erreur en répétant la semaine<b>{{ result.naive_mae|fcfa }}</b></div>
+    <div>Erreurs absolues / CA testé<b>{{ result.wape|floatformat:1 }} %</b></div>
+  </div><p>{{ result.tested_count }} jour{{ result.tested_count|pluralize }} avec ventes enregistrées dans le test. Les jours reconstitués sont exclus de la mesure. {{ result.caution }}</p>{% endif %}{% else %}<p>Ancien calcul · test indépendant non documenté. Actualisez la prévision pour mesurer son erreur sur des jours réservés.</p>{% endif %}<details class="lecture-projection"><summary>Lire les montants par jour</summary><div class="table-wrap" role="region" aria-label="Montants prévus par date" tabindex="0"><table><thead><tr><th scope="col">Date</th><th scope="col">Chiffre d’affaires prévu</th></tr></thead><tbody>
+  {% for day,amount in projection_rows %}<tr><td>{{ day|date:'d/m/Y' }}</td><td>{{ amount|fcfa }}</td></tr>{% empty %}<tr><td colspan="2">Le détail quotidien de ce calcul est indisponible.</td></tr>{% endfor %}</tbody></table></div></details>
+  <details class="lecture-projection"><summary>Comment la prévision a été évaluée</summary><p>{{ result.model_name }} · {{ result.training_points }} jours de série{% if result.validation_days %}, dont {{ result.validation_days }} jours réservés à la vérification{% endif %}.</p><p>Écart absolu moyen par jour (MAE) · <b>{{ result.mae|fcfa }}</b></p><p>Écart quadratique moyen (RMSE) · <b>{{ result.rmse|fcfa }}</b></p><p>Erreur relative moyenne sur les jours où des ventes ont été enregistrées (MAPE) · <b>{{ result.mape|floatformat:1 }} %</b></p></details>
+  {% elif result %}<p class="empty-state">{{ result.message }}</p>{% else %}<p class="empty-state">Aucune prévision enregistrée. Le premier calcul demande au moins 30 jours consécutifs de ventes renseignées.</p>{% endif %}</section>
+</div>
+{% if history %}<section class="panel historique-previsions"><h2>Derniers calculs</h2><div class="table-wrap"><table><thead><tr><th scope="col">Calculé le</th><th scope="col">Durée</th><th scope="col">Chiffre d’affaires prévu</th><th scope="col">Détail</th></tr></thead><tbody>
+{% for item in history %}<tr><td>{{ item.created_at|date:'d/m/Y à H:i' }}</td><td>{{ item.horizon }} jours</td><td>{{ item.payload.projected_total|fcfa }}</td><td>{% if item.pk == selected.pk %}Calcul affiché{% else %}<a href="?calcul={{ item.pk }}">Ouvrir ce calcul</a>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+{% endblock %}{% block scripts %}{{ result|json_script:'forecast-data' }}{% endblock %}

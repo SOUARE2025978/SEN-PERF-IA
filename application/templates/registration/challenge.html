@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block public %}
+<main class="pl-access"><div class="pl-access-grid">{% include 'components/access_cover.html' %}
+<section class="pl-access-form"><h1>Vérification de connexion</h1>
+<form class="stack" method="post">{% csrf_token %}
+<label>Code de votre application<input name="otp" autocomplete="one-time-code" maxlength="40" required autofocus></label>
+<p>En cas de perte du téléphone, utilisez le code de secours à usage unique. Cette procédure retire l’ancienne association pour vous permettre de la reconfigurer.</p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<button class="btn primary">Vérifier</button><a href="{% url 'login' %}">Retour à la connexion</a>
+</form></section></div></main>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Création de compte — SEN-PERF AI{% endblock %}
+{% block public %}<div class="auth-page"><div class="auth-card">
+<a class="brand center auth-logo" href="{% url 'login' %}" aria-label="SEN-PERF AI, retour à la connexion">{% include 'components/logo.html' %}</a>
+<h1>Création de compte</h1>
+<form method="post" class="stack auth-form" id="register-form" novalidate>{% csrf_token %}
+{% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+{% for field in form %}<p>{{ field.label_tag }}{{ field }}{{ field.errors }}
+{% if field.name == 'email' %}<small>Vérifiez cette adresse. Elle recevra votre identifiant et votre code de secours.</small>{% endif %}
+{% if field.name == 'password1' %}<span class="pw-rules" id="pw-rules" role="status" aria-live="polite" hidden>
+<span data-rule="length" hidden>Le mot de passe doit contenir au moins 8 caractères.</span>
+<span data-rule="numeric" hidden>Le mot de passe ne peut pas être composé uniquement de chiffres.</span></span>{% endif %}</p>{% endfor %}
+<button class="btn primary wide">Continuer</button></form>
+<p class="muted">Déjà inscrit ? <a href="{% url 'login' %}">Se connecter</a></p></div></div>{% endblock %}
+{% block scripts %}<script src="{% static 'js/register.js' %}?v=inscription1" defer></script>{% endblock %}

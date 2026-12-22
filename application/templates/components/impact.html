@@ -1,0 +1,8 @@
+{% load l10n senperf_format %}
+<div class="viz-flow">
+<p class="viz-sub">Les barres intermédiaires indiquent ce qui est soustrait. Le trait vertical marque zéro.</p>
+{% for line in income %}<div class="viz-line"><span>{{ line.label }}</span><b>{{ line.value|fcfa }}</b>
+<div class="viz-rail" aria-hidden="true"><i style="left:{{ line.left|unlocalize }}%;width:{{ line.width|unlocalize }}%;background:var(--viz-{{ line.tone }})"></i><em style="left:{{ line.zero|unlocalize }}%"></em></div></div>{% endfor %}
+<p class="viz-insight{% if k.loss %} red{% endif %}">{% if k.loss %}La marge brute ne couvre pas les dépenses.{% elif k.estimated_result %}La marge brute couvre les dépenses enregistrées.{% else %}La marge couvre exactement les dépenses.{% endif %}</p>
+<a class="viz-link" href="{% url 'assistant' %}?lecture=resultat">Décomposer la variation du résultat ↗</a>
+</div>

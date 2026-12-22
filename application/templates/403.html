@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Accès non autorisé — SEN-PERF AI{% endblock %}
+{% block content %}{% include 'components/erreur.html' with code='403' titre='Accès non autorisé' texte=message %}{% endblock %}
+{% block public %}<main class="pl-access erreur-public">{% include 'components/erreur.html' with code='403' titre='Accès non autorisé' texte=message %}</main>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Centre d’alertes — SEN-PERF AI{% endblock %}{% block content %}
+<div class="page-head"><div><h1>Centre d’alertes</h1><p>{% if actives %}{{ actives|length }} alerte{{ actives|length|pluralize }} active{{ actives|length|pluralize }} détectée{{ actives|length|pluralize }} dans vos données.{% else %}Les situations à risque détectées dans vos données apparaissent ici.{% endif %}</p></div></div>
+{% if actives %}<ul class="alertes-liste">{% for a in actives %}
+  <li data-alert-id="{{ a.pk }}" class="alerte alerte-{{ a.severity }}{% if a.is_read %} est-lue{% endif %}">
+    <div class="alerte-marque" aria-hidden="true"></div>
+    <div class="alerte-corps">
+      <div class="alerte-tete"><span class="tag {{ a.severity }}">{% if a.severity == 'critical' %}Priorité haute{% elif a.severity == 'warning' %}Priorité moyenne{% else %}Information{% endif %}</span><time datetime="{{ a.detected_at|default:a.created_at|date:'c' }}">Détectée le {{ a.detected_at|default:a.created_at|date:'d/m/Y à H:i' }}</time></div>
+      <h2><a class="alert-link" href="{{ a.url }}">{{ a.title }}</a></h2>
+      <p class="alerte-description">{{ a.problem }}</p>
+      <p class="alerte-reco"><b>Recommandation</b> {{ a.action }}</p>
+      <details class="alerte-detail"><summary>Voir l’analyse</summary><dl>{% if a.indicators %}<dt>Indicateurs</dt><dd>{{ a.indicators }}</dd>{% endif %}{% if a.risk %}<dt>Risque</dt><dd>{{ a.risk }}</dd>{% endif %}{% if a.explanation %}<dt>Méthode</dt><dd>{{ a.explanation }}</dd>{% endif %}</dl></details>
+    </div>
+    {% if not a.is_read %}<form method="post" action="{% url 'resolve_alert' a.id %}">{% csrf_token %}<button class="btn small">Marquer comme lue</button></form>{% endif %}
+  </li>{% endfor %}</ul>
+{% else %}<p class="alertes-vide">Aucune alerte active.</p>{% endif %}
+{% if resolues %}<details class="alertes-resolues"><summary>Alertes résolues récemment ({{ resolues|length }})</summary><ul>{% for a in resolues %}<li><span>{{ a.title }}</span><time>résolue le {{ a.resolved_at|date:'d/m/Y' }}</time></li>{% endfor %}</ul></details>{% endif %}
+{% endblock %}

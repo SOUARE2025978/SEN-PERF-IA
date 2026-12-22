@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Connexion — SEN-PERF AI{% endblock %}
+{% block public %}
+<main class="pl-access"><div class="pl-access-grid">
+{% include 'components/access_cover.html' %}
+<section class="pl-access-form">
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}<h1>Connexion</h1>
+<form method="post" class="stack">{% csrf_token %}{% for field in form %}<p>{{ field.label_tag }} {{ field }}</p>{{ field.errors }}{% endfor %}{{ form.non_field_errors }}<button class="btn primary" type="submit">Se connecter</button></form>
+<a href="{% url 'register' %}" class="btn secondary">S’inscrire</a>
+<a href="{% url 'password_reset' %}" class="pl-access-help">Mot de passe oublié ?</a><a href="{% url 'renvoyer_confirmation' %}" class="pl-access-help">E-mail de confirmation non reçu ?</a></section></div></main>
+{% endblock %}

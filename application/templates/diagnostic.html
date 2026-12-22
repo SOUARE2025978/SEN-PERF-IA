@@ -1,0 +1,60 @@
+{% extends 'base.html' %}{% load senperf_format %}{% block title %}Diagnostic — SEN-PERF AI{% endblock %}{% block content %}
+<section class="dg-hero" aria-labelledby="dg-titre">{% include 'components/video_fond.html' %}
+  <div class="dg-hero-texte">
+    <p class="dg-surtitre">{{ active_company.name }}</p>
+    <h1 id="dg-titre">Diagnostic de votre entreprise</h1>
+    <p class="dg-periode">Analyse du {{ k.start|date:'d/m/Y' }} au {{ k.end|date:'d/m/Y' }}</p>
+    <div class="dg-hero-actions"><a class="btn dg-btn-clair" href="{% url 'assistant' %}">Ouvrir l’assistant</a><a class="btn dg-btn-clair" href="{% url 'scores' %}">Comprendre le score</a></div>
+  </div>
+  <div class="dg-hero-bilan"><strong>{{ actions|length }}</strong><span>point{{ actions|length|pluralize }} d’attention · {{ period_days }} jours</span></div>
+  <svg class="dg-illustration" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="dgCourbe" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient></defs>
+    <g fill="#fff" fill-opacity=".18"><rect x="22" y="112" width="26" height="52" rx="6"/><rect x="62" y="92" width="26" height="72" rx="6"/><rect x="102" y="104" width="26" height="60" rx="6"/><rect x="142" y="72" width="26" height="92" rx="6"/><rect x="182" y="84" width="26" height="80" rx="6"/><rect x="222" y="52" width="26" height="112" rx="6"/><rect x="262" y="38" width="26" height="126" rx="6"/></g>
+    <path d="M30 104 C70 84 90 100 120 88 S178 56 208 70 S262 34 292 26" fill="none" stroke="url(#dgCourbe)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="292" cy="26" r="7" fill="#fff"/><circle cx="292" cy="26" r="14" fill="#fff" fill-opacity=".22"/>
+  </svg>
+</section>
+
+<section class="dg-indicateurs" aria-label="Indicateurs clés">
+  <article class="dg-kpi"><div class="dg-kpi-tete"><span class="dg-kpi-icone">{% include 'components/icon.html' with name='sale' %}</span><span class="dg-kpi-nom">Chiffre d’affaires</span></div><div class="dg-kpi-corps"><strong>{{ k.revenue|fcfa }}</strong>{% if k.revenue_change is not None %}<small class="{% if k.revenue_change < 0 %}negative{% else %}positive{% endif %}">{{ k.revenue_change|pct }} sur la période précédente</small>{% else %}<small>{{ k.orders }} vente{{ k.orders|pluralize }} terminée{{ k.orders|pluralize }}</small>{% endif %}</div></article>
+  <article class="dg-kpi"><div class="dg-kpi-tete"><span class="dg-kpi-icone">{% include 'components/icon.html' with name='trend' %}</span><span class="dg-kpi-nom">Marge brute</span></div><div class="dg-kpi-corps"><strong>{% if k.quality.cost_checks %}À vérifier{% else %}{{ k.margin|fcfa }}{% endif %}</strong><small>{% if k.quality.cost_checks %}Coûts à confirmer{% elif k.revenue %}{{ k.margin_rate|floatformat:1 }} % du chiffre d’affaires{% else %}En attente de ventes{% endif %}</small></div></article>
+  <article class="dg-kpi"><div class="dg-kpi-tete"><span class="dg-kpi-icone">{% include 'components/icon.html' with name='wallet' %}</span><span class="dg-kpi-nom">Dépenses</span></div><div class="dg-kpi-corps"><strong>{{ k.expenses|fcfa }}</strong><small>{% if k.quality.expense_count %}Enregistrées sur la période{% else %}Aucune dépense saisie{% endif %}</small></div></article>
+  <article class="dg-kpi {% if k.estimated_result < 0 %}dg-kpi-alerte{% endif %}"><div class="dg-kpi-tete"><span class="dg-kpi-icone">{% include 'components/icon.html' with name='pulse' %}</span><span class="dg-kpi-nom">Résultat estimé</span></div><div class="dg-kpi-corps"><strong>{% if k.quality.cost_checks %}À vérifier{% else %}{% if k.orders and k.quality.expense_count %}{{ k.estimated_result|fcfa }}{% else %}—{% endif %}{% endif %}</strong><small>Marge brute moins dépenses</small></div></article>
+</section>
+
+<section class="dg-surveiller" aria-labelledby="dg-surveiller-titre">
+  <div class="dg-section-tete"><h2 id="dg-surveiller-titre">À surveiller</h2><p>Examinez ces points avant de planifier vos dépenses ou votre réapprovisionnement.</p></div>
+  <div class="dg-blocs">{% for action in actions %}
+    <article class="dg-bloc dg-{{ action.level }}">
+      <div class="dg-bloc-tete"><span class="dg-bloc-icone">{% include 'components/icon.html' with name=action.icon %}</span><span class="tag {{ action.level }}">{% if action.level == 'critical' %}Prioritaire{% elif action.level == 'warning' %}À surveiller{% else %}Suivi{% endif %}</span></div>
+      <h3>{{ action.title }}</h3><p>{{ action.detail }}</p>
+      <a class="btn" href="{% url action.url %}{% if action.filter %}?etat={{ action.filter }}{% endif %}">{{ action.button }}</a>
+    </article>{% endfor %}
+  </div>
+</section>
+
+<section class="panel comparaison">
+<h2>Évolution sur deux périodes de {{ period_days }} jours</h2>
+<div class="table-wrap"><table><thead><tr><th>Indicateur</th><th>{{ comparison.previous.start|date:"d/m/Y" }} – {{ comparison.previous.end|date:"d/m/Y" }}</th><th>{{ k.start|date:"d/m/Y" }} – {{ k.end|date:"d/m/Y" }}</th><th>Variation</th></tr></thead>
+<tbody>{% for label,a,b,delta in comparison.rows %}<tr><th scope="row">{{ label }}</th><td>{{ a }}</td><td><strong>{{ b }}</strong></td><td>{{ delta }}</td></tr>{% endfor %}</tbody></table></div>
+<small>— Données absentes ou coûts à vérifier. Jours avec ventes · {{ comparison.previous.quality.sales_days }} puis {{ k.quality.sales_days }} sur {{ period_days }}.</small>
+{% if comparison.notes %}<h3>Constats</h3>{% for note in comparison.notes %}<p>{{ note }}</p>{% endfor %}{% endif %}
+{% if comparison.actions %}<h3>Recommandations</h3>{% for action in comparison.actions %}<p>{{ action }}</p>{% endfor %}{% endif %}
+</section>
+<div class="dg-bas">
+  <section class="panel dg-synthese" aria-labelledby="dg-synthese-titre">
+    <h2 id="dg-synthese-titre">D’où vient le résultat</h2>
+    {% if income %}{% include 'components/impact.html' %}{% else %}<p class="dg-vide">Vérifiez les ventes, leurs coûts et les dépenses avant de décomposer le résultat.</p>{% endif %}
+    <p class="note-small">Résultat estimé = marge brute − dépenses saisies. Les coûts et dépenses absents ne sont pas reconstitués.</p>
+  </section>
+  <section class="panel dg-fiabilite" aria-labelledby="dg-fiabilite-titre">
+    <h2 id="dg-fiabilite-titre">Fiabilité des données</h2>
+    <p>Contrôles de complétude sur les opérations enregistrées. Une journée sans vente peut correspondre à une fermeture ou à une absence de saisie.</p>
+    <div class="dg-score"><strong>{% if k.quality.cost_checks %}Coûts à vérifier{% elif not k.orders %}Ventes non renseignées{% elif not k.quality.expense_count %}Dépenses non renseignées{% else %}Ventes, coûts et dépenses renseignés{% endif %}</strong>
+    </div>
+    <dl class="quality-list"><div><dt>Jours avec ventes</dt><dd>{{ k.quality.sales_days }} / {{ period_days }}</dd></div><div><dt>Ventes sans client identifié</dt><dd>{{ k.quality.anonymous }} / {{ k.orders }}</dd></div><div><dt>Ventes à coût à vérifier</dt><dd>{{ k.quality.cost_checks }}</dd></div></dl><p class="dg-reperes">{{ missing }} produit{{ missing|pluralize }} sans inventaire.</p>
+    <h3 class="dg-sous-titre">Derniers imports</h3>
+    {% for job in history %}<div class="list-row"><span><b>{{ job.filename }}</b><small>{{ job.created_at|date:'d/m/Y H:i' }} · {{ job.rows_valid }} / {{ job.rows_total }} lignes intégrées</small></span></div>{% empty %}<p class="dg-vide">Aucun import enregistré. Vous pouvez aussi saisir vos opérations manuellement.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

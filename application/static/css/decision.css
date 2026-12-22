@@ -1,0 +1,22 @@
+.business-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.business-strip a,.import-guide,.follow-plan{background:var(--card);border:1px solid var(--line);padding:13px 16px;border-radius:13px;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.business-strip a{display:grid;gap:4px;text-decoration:none}
+.business-strip span,.follow-plan label{font-size:13px;font-weight:550;color:var(--muted)}
+.business-strip strong{font-size:clamp(15px,1.3vw,21px);font-variant-numeric:tabular-nums}
+.business-strip .negative{border-inline-start:4px solid var(--danger);background:color-mix(in srgb,var(--danger) 6%,var(--card))}
+.business-strip a:hover{border-color:var(--accent)}
+html body .studio-score{justify-content:flex-start!important;gap:16px!important}
+html body .studio-score .studio-score-rules{flex:0 0 auto!important;gap:12px!important}
+html body .studio-score .bouton-centre{margin-top:4px!important}
+.import-guide,.follow-plan{margin:12px 0;font-size:13px;line-height:1.5}
+.import-guide summary,.follow-plan summary{cursor:pointer;font-weight:650}
+@media(max-width:700px){.business-strip{grid-template-columns:minmax(0,1fr);gap:5px}.business-strip a{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 12px}}
+.plan-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr));align-items:end;gap:12px}
+.plan-form p{min-width:0;margin:0!important;display:grid;gap:5px}
+.plan-form :is(input,select){min-width:0;width:100%;max-width:100%}
+.plan-form .errorlist{color:var(--danger);grid-column:1/-1}
+.day-checks{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.day-checks label{display:flex!important;gap:6px;align-items:center}.day-checks input{width:16px!important;height:16px!important;margin:0}.follow-plan form>label{display:grid;gap:5px;margin-bottom:10px}
+.pl-balance .video-fond,.dg-hero .video-fond{filter:saturate(.65) brightness(.82)}
+.business-strip .negative strong{color:var(--danger)}
+.plan-form input:not([type=hidden]),.plan-form select,.follow-plan input[type=text]{border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--bg);font:inherit;padding:9px;min-height:42px}
+.plan-form .btn{min-height:42px}

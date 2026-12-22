@@ -1,0 +1,2 @@
+{% load static %}<meta name="senperf-compte" data-profil="{% if user.is_authenticated %}{{ user.pk }}{% endif %}" content="{% if user.is_authenticated %}oui{% else %}non{% endif %}">
+{{ nuancier|json_script:'senperf-nuancier' }}{{ user_preferences|json_script:'senperf-global-preferences' }}<script src="{% static 'js/palette.js' %}?v=lecture-pilotage"></script>

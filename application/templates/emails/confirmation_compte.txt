@@ -1,0 +1,15 @@
+{% autoescape off %}SEN-PERF AI — La performance mesurée, la prédiction maîtrisée, la décision éclairée.
+
+Bonjour {{ prenom|default:identifiant }} {{ nom }},
+
+Votre compte a été créé. Bienvenue sur SEN-PERF AI.
+
+Votre identifiant est {{ identifiant }}.
+Votre code de secours est disponible après connexion dans Profil → Sécurité et accès → Votre code de secours. Conservez-le séparément.
+
+Continuer vers votre entreprise
+{{ lien }}
+
+Ce lien est valable {{ validite }} heures et expire à la prochaine connexion. Votre mot de passe ne vous est jamais envoyé par e-mail.
+Si vous n’êtes pas à l’origine de cette inscription, ignorez ce message.
+{% endautoescape %}

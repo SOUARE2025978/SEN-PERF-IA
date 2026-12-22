@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% load senperf_format %}
+{% block title %}Clients — SEN-PERF AI{% endblock %}
+{% block content %}
+<div class="page-head client-head"><h1>Analyse clients</h1>{% if can_add %}<a href="?ajout=1#nouveau" class="btn primary">Ajouter un client</a>{% endif %}</div>
+{% if can_add %}{% if request.GET.ajout or client_form.is_bound %}<section id="nouveau" class="panel"><h2>Nouveau client</h2><form method="post" class="client-fields">{% csrf_token %}{{ client_form.as_p }}<div><button class="btn primary">Enregistrer</button> <a class="btn" href="{% url 'customers' %}">Annuler</a></div></form></section>{% endif %}{% endif %}
+<section class="panel">
+  <form method="get" class="filter-bar recherche-liste">
+    <label for="filtre-client">Nom ou code client</label><input id="filtre-client" type="search" name="q" value="{{ q }}" placeholder="Rechercher un client">
+    <button class="btn" type="submit">Rechercher</button>{% if record or q %}<a href="{% url 'customers' %}">Afficher tous les clients</a>{% endif %}
+  </form>
+  <details class="import-guide"><summary>Comprendre les segments RFM</summary>Les trois notes de 1 à 5 comparent la récence, la fréquence et le montant des achats aux clients actifs de la période. Les ex æquo partagent le même rang. Moins de cinq acheteurs identifiés ne permettent pas de classement relatif. Sans achat signifie sans vente rattachée dans la période.</details>{% if counts %}<div class="chips" aria-label="Segments des clients affichés">{% for name,count in counts.items %}<span class="chip">{{ name }} <b>{{ count }}</b></span>{% endfor %}</div>{% endif %}
+  <div class="table-wrap"><table class="mobile-records"><thead><tr><th>Client</th><th>Code</th><th>Ville</th><th>Dernier achat</th><th>Commandes</th><th>Montant cumulé</th><th>Segment</th></tr></thead>
+  <tbody>{% for x in segments %}<tr><td data-label="Client"><b>{{ x.customer.name }}</b></td><td data-label="Code">{{ x.customer.code }}</td><td data-label="Ville">{{ x.customer.city|default:'—' }}</td>
+  <td data-label="Dernier achat">{% if x.customer.last_purchase %}{{ x.customer.last_purchase|date:'d/m/Y' }}{% else %}Aucun achat{% endif %}</td>
+  <td data-label="Commandes">{{ x.frequency }}</td><td data-label="Montant cumulé">{{ x.monetary|fcfa }}</td><td data-label="Segment"><span class="tag">{{ x.segment }}</span><small style="display:block">RFM {{ x.rfm }}</small></td></tr>
+  {% empty %}<tr><td colspan="7" class="empty-state">{% if record or q %}Aucun client ne correspond à votre recherche.{% else %}Aucun client enregistré.{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+  {% include 'components/pagination_liste.html' %}
+</section>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% load senperf_format %}{% block content %}
+<div class="page-head"><div><h1>Gestion des stocks</h1><p>{{ low }} référence{{ low|pluralize }} au seuil ou en dessous · {{ untracked }} produit{{ untracked|pluralize }} sans inventaire.</p></div></div>
+<nav class="inventory-tabs" aria-label="Filtrer l’inventaire"><a href="?" {% if not stock_state %}aria-current="page"{% endif %}>Tous les stocks</a><a href="?etat=seuil" {% if stock_state == "seuil" %}aria-current="page"{% endif %}>Au seuil ({{ low }})</a><a href="?etat=manquant" {% if stock_state == "manquant" %}aria-current="page"{% endif %}>Sans inventaire ({{ untracked }})</a></nav>{% if stock_can_edit %}
+<details {% if stock_form.is_bound %}open {% endif %}class="panel stock-edition">
+  <summary>Enregistrer un mouvement ou un inventaire</summary>
+  <form method="post" action="{% url 'stock_update' %}{% if stock_state %}?etat={{ stock_state }}{% endif %}">
+    {% csrf_token %}{{ stock_form.non_field_errors }}
+    <div class="stock-champs">{% for field in stock_form %}
+      <div class="stock-champ{% if field.name == 'reason' %} stock-motif{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+        {% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+        {% if field.errors %}<div id="{{ field.auto_id }}_erreur" class="stock-erreur">{% for error in field.errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+      </div>
+    {% endfor %}</div>
+    <button class="btn primary" type="submit">Enregistrer le stock</button>
+  </form>
+  <p class="stock-info">Les ventes importées ne déduisent pas le stock. Enregistrez les mouvements réels une seule fois.</p>
+</details>{% endif %}
+{% if stock_state == 'manquant' %}<section class="panel"><h2>Produits sans inventaire</h2><ul>{% for p in missing_rows %}<li>{{ p.name }} · {{ p.sku }}</li>{% empty %}<li>Tous les produits actifs ont un inventaire.</li>{% endfor %}</ul></section>{% else %}<div class="panel"><h2 id="inventaire">{% if stock_state == 'rupture' %}Produits en rupture{% elif stock_state == 'risque' %}Au seuil ou à moins de 7 jours de stock{% elif stock_state == 'seuil' %}Références à réapprovisionner{% else %}Inventaire déclaré{% endif %}</h2><div class="table-wrap"><table class="mobile-records"><thead><tr><th>Produit</th><th>Catégorie</th><th>Disponible</th><th>Seuil min.</th><th>Vendus</th><th>Couverture</th><th>Risque</th></tr></thead><tbody>{% for s in rows %}<tr><td data-label="Produit"><b>{{ s.product.name }}</b></td><td data-label="Catégorie">{{ s.product.category.name|default:'Non classé' }}</td><td data-label="Disponible">{{ s.quantity }}</td><td data-label="Seuil min.">{{ s.min_quantity }}</td><td data-label="Vendus">{{ s.sold }}</td><td data-label="Couverture">{% if s.coverage != None %}{{ s.coverage|floatformat:1 }} j{% else %}—{% endif %}</td><td data-label="Risque">{% if s.at_risk %}<span class="tag danger">À réapprovisionner</span>{% else %}<span class="tag good">Suffisant</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="7">{% if stock_state == 'seuil' %}Aucune référence suivie au seuil.{% else %}Aucun stock déclaré.{% endif %}</td></tr>{% endfor %}</tbody></table></div><p class="note-small">Couverture estimée au rythme des {{ period_days }} derniers jours. Sans vente enregistrée, elle reste indéterminée.</p></div>{% endif %}
+<div class="panel" style="padding:20px;margin-top:18px"><h2>Mouvements de la période</h2><div class="table-wrap"><table class="mobile-records"><thead><tr><th>Date</th><th>Produit</th><th>Type</th><th>Variation</th><th>Justification</th></tr></thead><tbody>{% for m in recent_movements %}<tr><td data-label="Date">{{ m.date }}</td><td data-label="Produit">{{ m.product.name }}</td><td data-label="Type">{{ m.get_movement_type_display }}</td><td data-label="Variation">{{ m.quantity }}</td><td data-label="Justification">{{ m.reason }}</td></tr>{% empty %}<tr><td colspan="7">Aucun mouvement enregistré.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

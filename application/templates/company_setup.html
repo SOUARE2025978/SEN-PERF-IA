@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}Configurer votre entreprise — SEN-PERF AI{% endblock %}{% block content %}<div class="page-head company-card"><div><h1>Configurer votre entreprise</h1></div></div><div class="panel narrow company-card"><form method="post" class="stack">{% csrf_token %}{{ form.as_p }}<button class="btn primary">Créer</button></form></div>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}Supprimer un import — SEN-PERF AI{% endblock %}{% block content %}
+<div class="page-head"><div><h1>Supprimer cet import</h1><p>{{ job.filename }}{% if job.sheet %} · {{ job.sheet }}{% endif %} — {{ label }}, importé le {{ job.created_at|date:'d/m/Y à H:i' }}.</p></div></div>
+<section class="imp-bloc">
+  {% if plan.total %}<p>Cette suppression retire définitivement les enregistrements créés par cet import :</p>
+  <ul class="imp-puces">{% if plan.sales %}<li><b>{{ plan.sales }}</b> vente{{ plan.sales|pluralize }}</li>{% endif %}{% if plan.expenses %}<li><b>{{ plan.expenses }}</b> dépense{{ plan.expenses|pluralize }}</li>{% endif %}{% if plan.products %}<li><b>{{ plan.products }}</b> produit{{ plan.products|pluralize }}</li>{% endif %}{% if plan.customers %}<li><b>{{ plan.customers }}</b> client{{ plan.customers|pluralize }}</li>{% endif %}{% if plan.stock %}<li><b>{{ plan.stock }}</b> ligne{{ plan.stock|pluralize }} de stock</li>{% endif %}</ul>
+  <p class="imp-info">Les enregistrements simplement mis à jour par cet import, ou saisis ailleurs, ne sont pas supprimés. Les analyses et alertes seront recalculées.</p>
+  {% else %}<p>Aucun enregistrement n’est rattaché à cet import (il peut avoir été importé avant le suivi de provenance, ou ne contenir que des mises à jour). Utilisez « Vos données enregistrées » pour supprimer un type de données.</p>{% endif %}
+  {% for b in plan.blockers %}<p class="imp-alerte" role="alert">{{ b }}</p>{% endfor %}
+  <form method="post" class="donnees-confirmation">{% csrf_token %}
+    {% if plan.total and not plan.blockers %}<label><input type="checkbox" name="confirmer" value="1" required> Confirmer la suppression définitive</label>
+    <div class="imp-actions"><button class="btn danger" type="submit">Supprimer définitivement</button><a class="btn ghost" href="{% url 'imports' %}">Annuler</a></div>
+    {% else %}<div class="imp-actions"><a class="btn" href="{% url 'imports' %}">Retour</a></div>{% endif %}
+  </form>
+</section>{% endblock %}

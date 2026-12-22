@@ -1,0 +1,9 @@
+<div class="erreur-page">
+  <p class="erreur-code" aria-hidden="true">{{ code }}</p>
+  <h1>{{ titre }}</h1>
+  <p class="erreur-texte">{{ texte }}</p>
+  <div class="erreur-actions">
+    {% if user.is_authenticated %}<a class="btn primary" href="{% url 'dashboard' %}">Retour au tableau de bord</a>{% else %}<a class="btn primary" href="{% url 'landing' %}">Retour à l’accueil</a>{% endif %}
+    <a class="btn secondary" href="javascript:history.back()">Page précédente</a>
+  </div>
+</div>

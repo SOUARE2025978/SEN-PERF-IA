@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Rapports de performance — SEN-PERF AI{% endblock %}
+{% block content %}
+<header class="page-head"><div><h1>Rapports de performance</h1><p>{{ active_company.name }} · ventes, dépenses et performance sur les {{ days }} derniers jours.</p></div></header>
+<section class="panel rapport-generation"><div><h2>Rapport des {{ days }} derniers jours</h2><p>Du {{ start|date:'d/m/Y' }} au {{ end|date:'d/m/Y' }}</p></div>
+<form method="post">{% csrf_token %}<input type="hidden" name="jours" value="{{ days }}"><button class="btn primary" type="submit">Enregistrer le rapport PDF</button></form></section>
+<section class="panel"><h2>Rapports enregistrés</h2>
+{% if rows %}<div class="table-wrap"><table class="mobile-records"><thead><tr><th scope="col">Création</th><th scope="col">Période couverte</th><th scope="col">Résumé à la création</th><th scope="col">Document</th></tr></thead><tbody>
+{% for r in rows %}<tr><td data-label="Création">{{ r.created_at|date:'d/m/Y à H:i' }}</td><td data-label="Période couverte">{{ r.period_start|date:'d/m/Y' }} – {{ r.period_end|date:'d/m/Y' }}</td><td data-label="Résumé à la création">{{ r.summary|default:r.title }}</td>
+<td data-label="Document"><a class="btn" href="{% url 'report_download' r.pk %}">{% if r.fichier_conserve %}Télécharger le PDF{% else %}PDF reconstitué{% endif %}</a>
+{% if not r.fichier_conserve %}<small class="note-reconstitution">Chiffres recalculés avec le journal disponible pour ces dates.</small>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty-state">Votre premier PDF apparaîtra ici après son enregistrement.</p>{% endif %}</section>
+{% endblock %}

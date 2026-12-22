@@ -1,0 +1,121 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Données à importer — SEN-PERF AI{% endblock %}
+{% block content %}<details class="import-guide"><summary>Avant d’importer les ventes</summary><p>Ajoutez les colonnes « Coût unitaire historique » (unit_cost) et « Canal de vente » (channel). Sans coût historique positif, la vente reste comptée dans le CA, mais la marge et la simulation sont suspendues. Pour corriger un lot existant, sauvegardez vos données et vérifiez les références avant tout remplacement.</p></details>
+<div class="page-head"><div><h1>Données à importer</h1><p>Déposez vos fichiers : SEN-PERF AI reconnaît les données, les contrôle et met vos analyses à jour.</p></div>
+  <a class="btn ghost small" href="{% url 'import_templates' %}">Modèles Excel</a></div>
+
+{% if progress_key %}
+<section class="imp-bloc imp-progression" data-progress-url="{% url 'import_progress' progress_key %}" data-done-url="{% url 'imports' %}?lot={{ progress_key }}" aria-live="polite">
+  <h2>Importation en cours</h2>
+  <progress id="impBarre" max="100" value="0" aria-label="Progression de l’importation"></progress>
+  <p class="imp-etape"><span id="impPourcent">0 %</span> · <span id="impEtape">Préparation…</span> · <span id="impLignes"></span></p>
+  <ol class="imp-etapes" id="impUnites"></ol>
+  <p class="imp-note">Vous pouvez quitter cette page : l’importation continue et le bilan sera disponible dans l’historique.</p>
+</section>
+
+{% elif lot %}
+<form method="post" class="imp-lot" id="formLot" action="{% url 'imports' %}">{% csrf_token %}<input type="hidden" name="lot" value="{{ lot.key }}">
+  {% for e in lot.errors %}<div class="flash error" role="alert"><strong>{{ e.file }}</strong> : {{ e.message }}</div>{% endfor %}
+  {% for u in lot.units %}
+  <section class="imp-bloc imp-unite{% if not u.include %} est-ignore{% endif %}">
+    <header class="imp-unite-tete">
+      <div class="imp-unite-titre"><strong>{{ u.file }}</strong>{% if u.sheet %}<span>Feuille « {{ u.sheet }} »</span>{% endif %}<span>{{ u.count }} ligne{{ u.count|pluralize }}</span></div>
+      <label class="imp-inclure"><input type="checkbox" name="u{{ u.id }}_include" value="1" {% if u.include %}checked{% endif %} data-refresh> Importer ce tableau</label>
+    </header>
+    <div class="imp-reco">
+      <label for="d{{ u.id }}">Données reconnues</label>
+      <select id="d{{ u.id }}" name="u{{ u.id }}_dataset" data-refresh>{% if not u.dataset %}<option value="">Choisir…</option>{% endif %}{% for k,l in dataset_choices %}<option value="{{ k }}" {% if k == u.dataset %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+      {% if u.confidence == 'certain' %}<span class="imp-badge ok">Reconnu automatiquement</span>{% elif u.confidence == 'a_confirmer' %}<span class="imp-badge attention">À confirmer</span>{% else %}<span class="imp-badge erreur">Nature non reconnue : choisissez-la</span>{% endif %}
+    </div>
+    {% if u.include and u.dataset %}
+      {% if u.missing %}<p class="imp-alerte" role="alert">Colonnes obligatoires non associées : <strong>{{ u.missing|join:', ' }}</strong>. Choisissez-les ci-dessous.</p>{% endif %}
+      {% if u.duplicate_columns %}<p class="imp-alerte" role="alert">Une même colonne est associée à plusieurs champs.</p>{% endif %}
+      {% if u.result %}
+        {% if u.result.failed %}<p class="imp-alerte" role="alert">{{ u.result.message }}</p>{% else %}
+        <ul class="imp-puces">
+          <li class="ok"><b>{{ u.result.created }}</b> nouvelle{{ u.result.created|pluralize }}</li>
+          <li><b>{{ u.result.updated }}</b> mise{{ u.result.updated|pluralize }} à jour</li>
+          <li><b>{{ u.result.duplicates }}</b> doublon{{ u.result.duplicates|pluralize }} ignoré{{ u.result.duplicates|pluralize }}</li>
+          <li title="Espaces, format monétaire ou calcul du prix unitaire"><b>{{ u.result.corrected }}</b> corrigée(s) parmi les lignes intégrées</li><li class="{% if u.result.rejected %}erreur{% endif %}"><b>{{ u.result.rejected }}</b> à corriger</li>
+        </ul>
+        {% for n in u.result.notes %}<p class="imp-info">{{ n }}</p>{% endfor %}
+        {% if u.result.errors %}<details class="imp-erreurs"><summary>Voir pourquoi des lignes sont refusées</summary><ul>{% for r in u.result.errors %}<li>Ligne {{ r.ligne }} : {{ r.motif }}</li>{% endfor %}</ul><p class="imp-info">Après l’importation, vous pourrez télécharger toutes les lignes refusées pour les corriger.</p></details>{% endif %}
+        {% endif %}
+      {% endif %}
+      <details class="imp-colonnes" {% if u.missing or u.confidence != 'certain' or u.duplicate_columns %}open{% endif %}>
+        <summary>Correspondance des colonnes</summary>
+        <table class="imp-table"><thead><tr><th scope="col">Information</th><th scope="col">Colonne de votre fichier</th></tr></thead><tbody>
+        {% for f in u.fields %}<tr><th scope="row">{{ f.label }}{% if f.required %}<abbr title="Obligatoire">*</abbr>{% endif %}</th>
+          <td><select name="u{{ u.id }}_map_{{ f.key }}" data-refresh aria-label="Colonne pour {{ f.label }}"><option value="">{% if f.required %}— à choisir —{% else %}— ignorer —{% endif %}</option>{% for h in u.headers %}<option value="{{ h }}" {% if h == f.source %}selected{% endif %}>{{ h }}</option>{% endfor %}</select></td></tr>{% endfor %}
+        </tbody></table>
+        <p class="imp-info">Les colonnes non associées sont ignorées.</p>
+      </details>
+      <details class="imp-apercu"><summary>Aperçu des premières lignes</summary><div class="imp-defile"><table class="imp-table"><thead><tr>{% for h in u.headers %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in u.sample %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></details>
+      <details class="imp-options" {% if u.mode == 'remplacer' %}open{% endif %}><summary>Options</summary>
+        <label class="imp-radio"><input type="radio" name="u{{ u.id }}_mode" value="ajouter" {% if u.mode == 'ajouter' %}checked{% endif %} data-refresh> Ajouter et mettre à jour</label>
+        <label class="imp-radio"><input type="radio" name="u{{ u.id }}_mode" value="remplacer" {% if u.mode == 'remplacer' %}checked{% endif %} data-refresh> Remplacer les données de ce type</label>
+        {% if u.mode == 'remplacer' %}<label class="imp-radio imp-danger"><input type="checkbox" name="u{{ u.id }}_confirm_replace" value="1" {% if u.confirm_replace %}checked{% endif %} data-refresh> Supprimer les {{ u.dataset_label|lower }} avant l’import</label>{% endif %}
+      </details>
+    {% endif %}
+  </section>
+  {% empty %}<p class="imp-alerte">Aucun tableau exploitable dans les fichiers sélectionnés.</p>{% endfor %}
+  <div class="imp-actions">
+    <button type="submit" name="action" value="confirmer" class="btn primary" {% if not lot.ready_count or lot.blocked %}disabled{% endif %}>Confirmer l’importation{% if lot.ready_count %} ({{ lot.ready_count }} tableau{{ lot.ready_count|pluralize:',x' }}){% endif %}</button>
+    <button type="submit" name="action" value="controler" id="impControler" class="btn">Actualiser le contrôle</button>
+    <a class="btn ghost" href="{% url 'imports' %}">Annuler</a>
+  </div>
+  {% if lot.blocked %}<p class="imp-alerte" role="alert">{{ lot.blocked }} tableau{{ lot.blocked|pluralize:',x' }} ne peu{{ lot.blocked|pluralize:'t,vent' }} pas encore être importé{{ lot.blocked|pluralize }} : complétez les colonnes obligatoires ou décochez « Importer ce tableau ».</p>{% endif %}
+  {% if not lot.simulated %}<p class="imp-info">Fichier volumineux : le contrôle détaillé ligne par ligne est effectué pendant l’importation ; les lignes refusées seront téléchargeables.</p>{% endif %}
+</form>
+
+{% else %}
+{% if bilan %}
+<section class="imp-bloc imp-bilan imp-{{ bilan.summary.tone }}" role="status">
+  <h2>{{ bilan.summary.headline }}</h2>
+  <ul class="imp-puces">
+    <li class="ok"><b>{{ bilan.summary.created }}</b> ajoutée{{ bilan.summary.created|pluralize }}</li><li><b>{{ bilan.summary.updated }}</b> mise{{ bilan.summary.updated|pluralize }} à jour</li>
+    <li><b>{{ bilan.summary.duplicates }}</b> ignorée{{ bilan.summary.duplicates|pluralize }} (doublons)</li><li title="Espaces, format monétaire ou calcul du prix unitaire"><b>{{ bilan.summary.corrected }}</b> corrigée(s) parmi les lignes intégrées</li><li class="{% if bilan.summary.rejected %}erreur{% endif %}"><b>{{ bilan.summary.rejected }}</b> refusée{{ bilan.summary.rejected|pluralize }}</li>
+  </ul>
+  <p class="imp-info">{{ bilan.summary.files }} fichier{{ bilan.summary.files|pluralize }} traité{{ bilan.summary.files|pluralize }}{% if bilan.summary.when %} · le {{ bilan.summary.when|date:'d/m/Y à H:i' }}{% endif %}. Le tableau de bord, les analyses et les alertes ont été actualisés.</p>
+  <table class="imp-table imp-cartes"><thead><tr><th scope="col">Fichier</th><th scope="col">Données</th><th scope="col">Ajoutées</th><th scope="col">Mises à jour</th><th scope="col">Refusées</th></tr></thead><tbody>
+  {% for j in bilan.jobs %}<tr><th scope="row">{{ j.filename }}{% if j.sheet %} <small>· {{ j.sheet }}</small>{% endif %}</th><td data-label="Données">{{ j.label }}</td><td data-label="Ajoutées">{{ j.details.created }}</td><td data-label="Mises à jour">{{ j.details.updated }}</td><td data-label="Refusées">{% if j.status == 'failed' and j.details.erreur %}{{ j.details.erreur }}{% else %}{{ j.details.rejected }}{% endif %}</td></tr>{% endfor %}</tbody></table>
+  <div class="imp-actions"><a class="btn" href="{% url 'import_batch_report' bilan.key %}">Télécharger le rapport</a>{% if rejets_disponibles %}<a class="btn" href="{% url 'import_batch_rejects' bilan.key %}">Télécharger les lignes à corriger</a>{% endif %}<a class="btn primary" href="{% url 'dashboard' %}">Voir le tableau de bord</a></div>
+</section>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" id="formImport" action="{% url 'imports' %}">{% csrf_token %}<input type="hidden" name="action" value="analyser">
+  <div class="imp-depot" id="zoneDepot">
+    <input type="file" name="fichiers" id="champFichiers" multiple accept=".xlsx,.xls,.csv,.tsv,.txt,.ods,.json,.xml" class="visually-hidden">
+    <button type="button" class="btn primary imp-bouton" id="boutonImporter">Importer des données</button>
+    <p class="imp-depot-aide">ou glissez-déposez vos fichiers ici</p>
+    <p class="imp-formats">Excel (.xlsx, .xls) · CSV · OpenDocument (.ods) · JSON · 10 Mo maximum par fichier · plusieurs fichiers et plusieurs feuilles acceptés</p>
+    <p class="imp-chargement" id="impChargement" hidden role="status">Analyse de vos fichiers…</p>
+  </div>
+</form>
+{% endif %}
+
+{% if not progress_key and not lot %}
+<section class="imp-bloc" aria-labelledby="titre-historique"><h2 id="titre-historique">Mes importations</h2>
+{% if history %}<div class="imp-defile"><table class="imp-table imp-historique imp-cartes"><thead><tr><th scope="col">Fichier</th><th scope="col">Données</th><th scope="col">Date</th><th scope="col">Enregistrements</th><th scope="col">Période</th><th scope="col">Statut</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody>
+{% for h in history %}<tr class="{% if h.deleted %}est-supprime{% endif %}"><th scope="row">{{ h.job.filename }}{% if h.job.sheet %} <small>· {{ h.job.sheet }}</small>{% endif %}</th><td data-label="Données">{{ h.label }}</td><td data-label="Date">{{ h.job.created_at|date:'d/m/Y H:i' }}</td><td data-label="Enregistrements">{{ h.count }}{% if h.rejected %} <small class="erreur">({{ h.rejected }} refusée{{ h.rejected|pluralize }})</small>{% endif %}</td>
+<td data-label="Période">{% if h.period %}{{ h.period.0 }} → {{ h.period.1 }}{% else %}—{% endif %}</td><td data-label="Statut"><span class="imp-statut s-{{ h.job.status }}">{{ h.status }}</span></td>
+<td class="imp-liens">{% if not h.deleted %}{% if h.job.dataset_type != 'sale_customers' %}<a href="{% url 'dataset_browse' h.job.dataset_type|default:'sales' %}?lot={{ h.job.pk }}">Consulter</a>{% endif %}<a href="{% url 'import_job_report' h.job.pk %}">Rapport</a>{% if h.rejected %}<a href="{% url 'import_job_rejects' h.job.pk %}">À corriger</a>{% endif %}<a href="{% url 'import_delete' h.job.pk %}" class="danger-link">Supprimer</a>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="imp-info">Aucun import pour le moment.</p>{% endif %}</section>
+
+<section class="imp-bloc donnees-section" aria-labelledby="titre-donnees"><h2 id="titre-donnees">Vos données enregistrées</h2>
+  <p class="imp-info">Les totaux couvrent tout l’historique. « Consulter » ouvre les ventes et dépenses des {{ period_days }} derniers jours.</p>
+  <ul class="donnees-grille">
+  {% for d in donnees %}<li class="donnees-carte{% if not d.count %} est-vide{% endif %}">
+    <div class="donnees-tete"><span class="donnees-nom">{{ d.label }}</span><span class="donnees-nombre">{{ d.count }}</span></div>
+    {% if d.period_count != None %}<small class="compte-periode">{{ d.period_count }} sur {{ period_days }} jours</small>{% endif %}
+    {% if d.count %}<div class="donnees-actions"><a class="btn small" href="{% url 'dataset_browse' d.key %}">Consulter</a>
+    <details class="donnees-suppression"><summary>Supprimer</summary><p class="donnees-effet"><b>Toutes périodes confondues.</b> {{ d.consequence }}</p>
+      <form method="post" action="{% url 'supprimer_donnees' d.key %}" class="donnees-confirmation">{% csrf_token %}
+        <label><input type="checkbox" name="confirmer" value="1" required> Supprimer {{ d.count }} {{ d.unite }}{{ d.count|pluralize }}</label>
+        <button type="submit" class="btn danger">Supprimer définitivement</button></form></details></div>
+    {% else %}<p class="donnees-vide">Rien d’enregistré.</p>{% endif %}
+  </li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/import-centre.js' %}?v=1" defer></script>{% endblock %}

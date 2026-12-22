@@ -1,0 +1,25 @@
+{% load static %}<div class="ia-widget" data-ia-widget data-state="closed">
+  <button type="button" class="ia-fab" data-ia-fab aria-label="Ouvrir l’assistant SEN-PERF" aria-expanded="false" aria-controls="iaPanneau">
+    {% include 'components/assistant_icone.html' %}<span class="ia-fab-label">Assistant</span>
+  </button>
+  <section class="ia-panneau" id="iaPanneau" role="dialog" aria-label="Assistant SEN-PERF" data-ia data-ia-widget-panel data-history="{% url 'chat_history' %}" data-user="{{ user.pk }}" data-company="{{ active_company.pk }}" hidden>
+    <header class="ia-entete" data-ia-head>
+      <span class="ia-marque">{% include 'components/assistant_icone.html' %}</span>
+      <div class="ia-titre"><strong>Assistant SEN-PERF</strong><small>{{ active_company.name }}</small></div>
+      <a href="{% url 'assistant' %}" class="ia-bouton" title="Historique des discussions" aria-label="Historique des discussions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-5v6l4 2"/></svg></a>
+      <button type="button" class="ia-bouton" data-ia-clear hidden aria-label="Nouvelle discussion" title="Nouvelle discussion"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 1 1.8 4.3M4 15v-4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="ia-bouton" data-ia-min aria-label="Réduire l’assistant" title="Réduire"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button type="button" class="ia-bouton" data-ia-close aria-label="Fermer l’assistant" title="Fermer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="ia-corps" data-ia-scroll>
+      <div class="ia-log" data-ia-log role="log" aria-live="polite" aria-label="Échange avec l’assistant">
+        <div class="ia-accueil" data-ia-welcome>Posez une question sur vos ventes, vos stocks, vos clients ou vos alertes.<button class="btn primary run-agent" type="button" data-agent-run>Analyser ma performance</button><small class="agent-notice">{{ local_ai.label }}</small></div>
+      </div>
+    </div>
+    <form class="ia-composer" data-ia-form data-endpoint="{% url 'assistant_inline' %}" method="post">{% csrf_token %}<input type="hidden" name="jours" value="{{ period_days }}">
+      <label class="visually-hidden" for="iaSaisieFlottant">Votre question</label>
+      <textarea id="iaSaisieFlottant" data-ia-input name="question_saisie" rows="1" maxlength="500" placeholder="Votre question…" autocomplete="off"></textarea>
+      <button class="ia-envoyer" type="submit" aria-label="Envoyer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15.5v-11m0 0-4.5 4.5M10 4.5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+  </section>
+</div>

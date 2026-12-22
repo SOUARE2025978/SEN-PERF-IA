@@ -1,0 +1,1 @@
+{% load static senperf_format %}{% video_sources as sources %}{% if sources %}<video class="video-fond" data-video-fond autoplay muted loop playsinline preload="auto" poster="{% static 'video/image.webp' %}" aria-hidden="true" tabindex="-1" disablepictureinpicture>{% for v in sources %}<source src="{{ v.url }}" type="{{ v.mime }}">{% endfor %}</video>{% endif %}

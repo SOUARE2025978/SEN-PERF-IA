@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Renvoyer l’e-mail de confirmation — SEN-PERF AI{% endblock %}
+{% block public %}<main class="auth-page"><section class="auth-card">
+<div class="brand center auth-logo">{% include 'components/logo.html' %}</div>
+{% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+<h1>Renvoyer l’e-mail</h1>
+<p class="muted">Saisissez l’adresse utilisée lors de l’inscription. Si un compte existe, le message de confirmation est renvoyé.</p>
+<form method="post" class="stack">{% csrf_token %}<label for="id_email">Adresse e-mail</label><input id="id_email" type="email" name="email" autocomplete="email" required><button class="btn primary wide">Renvoyer l’e-mail</button></form>
+<a class="btn wide" href="{% url 'login' %}">Retour à la connexion</a></section></main>{% endblock %}

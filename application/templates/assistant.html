@@ -1,0 +1,49 @@
+{% extends 'base.html' %}{% block title %}Assistant automatique — SEN-PERF AI{% endblock %}{% block content %}
+<div class="ia-page" data-ia data-ia-page data-history="{% url 'chat_history' %}" data-user="{{ user.pk }}" data-company="{{ active_company.pk }}"{% if first_question %} data-first-question="{{ first_question }}"{% endif %}>
+  <aside class="threads" id="threads" aria-label="Historique des discussions">
+    <div class="threads-head"><h2>Discussions</h2><button type="button" class="mobile-threads" data-close-list aria-label="Fermer l’historique">×</button></div>
+    <button type="button" class="btn primary new-thread" data-new><span aria-hidden="true">＋</span> Nouvelle discussion</button>
+    <input id="thread-search" type="search" placeholder="Rechercher une discussion" aria-label="Rechercher dans les discussions" maxlength="100">
+    <button type="button" class="restore" data-restore hidden>Récupérer les anciens échanges de ce navigateur</button>
+    <div class="thread-list" data-threads></div>
+    <small>Historique privé · {{ active_company.name }}</small>
+  </aside>
+  <div class="thread-shade" data-close-list hidden></div>
+  <section class="chat-work" aria-label="Conversation">
+    <header class="thread-top">
+      <button type="button" class="mobile-threads" data-open-list aria-controls="threads" aria-expanded="false" aria-label="Historique des discussions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-5v6l4 2"/></svg></button>
+      <strong data-thread-title>Assistant IA</strong>
+      <button type="button" class="mobile-threads" data-new aria-label="Nouvelle discussion">＋</button>
+      <details class="thread-menu" hidden><summary aria-label="Options de la discussion" title="Options de la discussion">•••</summary>
+        <div><button type="button" data-action="rename">Renommer</button><button type="button" data-action="export">Télécharger le texte</button><button type="button" data-action="delete">Supprimer</button></div>
+      </details>
+    </header>
+    <dialog class="thread-dialog" aria-labelledby="dialog-label">
+      <form method="dialog"><h2 id="dialog-label"></h2><p></p><input name="title" aria-label="Titre de la discussion" maxlength="100">
+      <div><button value="cancel" type="button" class="btn">Annuler</button><button type="submit" class="btn primary">Confirmer</button></div></form>
+    </dialog>
+  <div class="ia-page-fil" data-ia-scroll>
+    <div class="ia-page-accueil" data-ia-welcome><span class="ia-page-marque">{% include 'components/assistant_icone.html' %}</span><h1>{% if user.first_name %}{{ user.first_name }}, que souhaitez-vous comprendre ?{% else %}Que souhaitez-vous comprendre ?{% endif %}</h1>{% if auto_summary %}<p class="ia-brief">{{ auto_summary }}</p>{% endif %}<button class="btn primary run-agent" type="button" data-agent-run>Analyser ma performance</button>
+    <div class="ia-choices" aria-label="Questions suggérées">
+      {% if active_membership.role != 'employee' %}
+      <button type="button" data-prompt="Vérifie la qualité des données">Qualité des données</button>
+      <button type="button" data-prompt="Quel est le suivi de mes actions ?">Suivi des actions</button>
+      <button type="button" data-prompt="Combien faut-il vendre pour couvrir mes charges ?">Seuil de rentabilité</button>
+      <button type="button" data-prompt="Quels clients relancer en priorité ?">Clients à relancer</button>
+      <button type="button" data-prompt="Quels produits génèrent le plus de marge brute ?">Marge par produit</button>
+      <button type="button" data-prompt="Mes prévisions sont-elles fiables ?">Fiabilité des prévisions</button>
+      {% endif %}
+      <button type="button" data-prompt="Que commander pour les 14 prochains jours ?">Stock pour 14 jours</button>
+      <button type="button" data-prompt="Quel canal explique le plus la variation du chiffre d’affaires ?">Évolution par canal</button>
+    </div></div>
+    <div class="ia-log ia-page-log" data-ia-log role="log" aria-live="polite" aria-label="Échange avec l’assistant"></div>
+  </div>
+  <div class="ia-page-bas"><a class="periode-ia" href="{% url 'dashboard' %}#periode">Période par défaut · {{ days }} jours</a>
+    <form class="ia-composer ia-page-composer" data-ia-form data-endpoint="{% url 'assistant_inline' %}" method="post">{% csrf_token %}<input type="hidden" name="jours" value="{{ days }}">
+      <label class="visually-hidden" for="iaSaisiePage">Votre question</label>
+      <textarea id="iaSaisiePage" data-ia-input name="question_saisie" rows="1" maxlength="500" placeholder="Posez votre question sur {{ active_company.name }}…" autocomplete="off"></textarea>
+      <button class="ia-envoyer" type="submit" aria-label="Envoyer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15.5v-11m0 0-4.5 4.5M10 4.5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+    <p class="ia-page-note"><span class="local-ai-label">{{ local_ai.label }}</span> · {% if local_ai.model %}Les chiffres sont calculés dans SEN-PERF.{% else %}Configuration via CONFIGURER_OLLAMA.cmd{% endif %}</p>
+  </div>
+</section></div>{% endblock %}

@@ -1,0 +1,14 @@
+<p>Si vous oubliez votre mot de passe, choisissez « Mot de passe oublié ? » et saisissez ce code pour en créer un nouveau.</p>
+<div class="secours-valeur"><strong dir="ltr" id="valeur-secours">{{ code_secours }}</strong>
+<span id="masque-secours" hidden aria-label="Code masqué">•••• •••• ••••</span>
+<span class="actions-secours">
+<button type="button" id="oeil-secours" class="copie-icone" aria-controls="valeur-secours" aria-label="Masquer le code" title="Masquer le code" hidden>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="oeil-barre" d="M3 3l18 18" style="display:none"/></svg>
+</button>
+<button type="button" id="copier-code" class="copie-icone" aria-label="Copier le code de secours" title="Copier le code" hidden>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+</button></span></div>
+<ul class="consignes-secours"><li>Ce code ne fonctionne qu’une fois.</li><li>Notez-le sur papier ou enregistrez-le dans votre gestionnaire de mots de passe.</li></ul>
+
+<span role="status" id="etat-copie"></span>
+{% load static %}<script defer src="{% static 'js/copier-code.js' %}?v=3"></script>

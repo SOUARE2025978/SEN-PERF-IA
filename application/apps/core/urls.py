@@ -1,0 +1,25 @@
+from django.urls import path
+from . import chat, views, api, workspace, donnees, import_views
+urlpatterns=[
+    path('api/assistant/discussions/', chat.history, name='chat_history'),
+    path('api/assistant/discussions/<int:pk>/', chat.history, name='chat_thread'),
+    path('notifications/',views.notifications,name='notifications'),
+    path('maturite-digitale/',workspace.maturity,name='maturity'),
+    path('diagnostic/',workspace.diagnostic,name='diagnostic'),
+    path('objectifs/',workspace.objectives,name='objectives'),
+    path('produits/nouveau/',workspace.product_create,name='product_create'),
+    path('produits/<int:pk>/modifier/',workspace.product_edit,name='product_edit'),
+    path('ventes/nouvelle/',workspace.sale_create,name='sale_create'),
+    path('ventes/<int:pk>/annuler/',workspace.sale_cancel,name='sale_cancel'),
+    path('ventes/journal/',workspace.sales_ledger,name='sales_ledger'),
+    path('depenses/nouvelle/',workspace.expense_create,name='expense_create'),
+    path('inscription/',views.register,name='register'),path('onboarding/entreprise/',views.company_setup,name='company_setup'),path('entreprise/parametres/',views.company_settings,name='company_settings'),
+    path('dashboard/',views.dashboard,name='dashboard'),path('entreprise/changer/',views.switch_company,name='switch_company'),
+    path('analyses/ventes/',views.sales,name='sales'),path('analyses/clients/',views.customers,name='customers'),path('analyses/produits/',views.products,name='products'),path('stocks/',views.stocks,name='stocks'),path('stocks/mettre-a-jour/',views.stock_update,name='stock_update'),path('finances/',views.finance,name='finance'),
+    path('scores/',views.scores,name='scores'),path('anomalies/',views.anomalies,name='anomalies'),path('previsions/',views.predictions,name='predictions'),path('recommandations/',views.recommendations,name='recommendations'),path('recommandations/<int:pk>/statut/',views.recommendation_status,name='recommendation_status'),
+    path('simulateur/',views.simulator,name='simulator'),path('imports/',import_views.imports,name='imports'),path('imports/progression/<str:key>/',import_views.import_progress,name='import_progress'),path('imports/lot/<str:key>/rapport/',import_views.import_batch_report,name='import_batch_report'),path('imports/lot/<str:key>/rejets/',import_views.import_batch_rejects,name='import_batch_rejects'),path('imports/<int:pk>/rapport/',import_views.import_job_report,name='import_job_report'),path('imports/<int:pk>/rejets/',import_views.import_job_rejects,name='import_job_rejects'),path('imports/<int:pk>/supprimer/',import_views.import_delete,name='import_delete'),path('imports/modeles/',import_views.import_templates,name='import_templates'),path('donnees/<str:dataset>/',import_views.dataset_browse,name='dataset_browse'),path('donnees/<str:dataset>/exporter/<str:fmt>/',import_views.dataset_export,name='dataset_export'),path('donnees/<str:dataset>/<int:pk>/modifier/',import_views.record_edit,name='record_edit'),path('imports/supprimer/<str:key>/',donnees.supprimer_donnees,name='supprimer_donnees'),path('alertes/',views.alerts,name='alerts'),path('alertes/<int:pk>/resoudre/',views.resolve_alert,name='resolve_alert'),path('rapports/',views.reports,name='reports'),path('rapports/<int:pk>/pdf/',views.report_download,name='report_download'),path('assistant/',views.assistant,name='assistant'),
+    path('parametres/',views.preferences_page,name='preferences'),path('parametres/enregistrer/',views.preferences_save,name='preferences_save'),path('parametres/configuration/',views.preferences_transfer,name='preferences_transfer'),
+    path('tableau-de-bord/export/<str:fmt>/',views.dashboard_export,name='dashboard_export'),
+    path('api/recherche/',views.global_search,name='global_search'),path('api/assistant/reponse/',views.assistant_inline,name='assistant_inline'),
+    path('api/dashboard/',api.dashboard_api,name='api_dashboard'),path('api/kpis/',api.kpis_api,name='api_kpis'),path('api/predictions/run/',api.prediction_api,name='api_prediction'),path('api/alerts/',api.alerts_api,name='api_alerts'),path('api/recommendations/',api.recommendations_api,name='api_recommendations'),
+]

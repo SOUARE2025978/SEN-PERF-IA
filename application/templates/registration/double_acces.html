@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block content %}
+<section class="card secours-panel"><h1>Double authentification</h1>
+{% if enabled %}<p>Protection active. Votre application d’authentification fournit un code temporaire à chaque connexion.</p>
+<p>Le code de secours a été renouvelé à l’activation. Enregistrez-le dans votre gestionnaire de mots de passe pour pouvoir récupérer l’accès en cas de perte du téléphone.</p>
+<a class="btn primary" href="{% url 'mon_code' %}">Afficher le code de secours</a>
+{% elif secret %}<p>Dans votre application d’authentification, ajoutez un compte SEN-PERF avec cette clé temporaire de configuration. Choisissez TOTP, SHA-1, 6 chiffres, 30 secondes.</p><p style="overflow-wrap:anywhere"><code>{{ secret }}</code></p>
+<p>Confirmez sous cinq minutes. Ne partagez jamais cette clé. Le code de secours sera renouvelé à l’activation.</p>
+{% else %}<p>Associez une application d’authentification sur votre téléphone. À chaque connexion, vous devrez saisir le mot de passe et un code temporaire.</p>{% endif %}
+<form class="stack" method="post">{% csrf_token %}
+<label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
+{% if secret or enabled %}<label>Code de l’application<input name="otp" inputmode="numeric" autocomplete="one-time-code" required maxlength="6"></label>{% endif %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<button class="btn {% if not enabled %}primary{% endif %}">{% if enabled %}Désactiver la protection{% elif secret %}Valider et activer{% else %}Commencer la configuration{% endif %}</button>
+<a href="{% url 'mon_profil' %}">Retour au profil</a></form></section>{% endblock %}

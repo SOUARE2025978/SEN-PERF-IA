@@ -1,0 +1,20 @@
+html[data-mode] {
+  --primary:var(--bandeau-fin); --secondary:var(--bandeau); --primary-fg:#fff;
+  --body-fg:var(--ink); --body-bg:var(--card); --body-quiet-color:var(--muted);
+  --body-medium-color:var(--ink); --body-loud-color:var(--ink);
+  --header-bg:var(--nav); --header-color:var(--nav-texte); --header-link-color:var(--nav-texte);
+  --header-branding-color:var(--nav-texte); --breadcrumbs-fg:#fff; --breadcrumbs-link-fg:#fff; --breadcrumbs-bg:var(--bandeau);
+  --link-fg:var(--accent); --link-hover-color:var(--ink); --link-selected-fg:var(--accent);
+  --border-color:var(--ligne-champ); --hairline-color:var(--line); --error-fg:var(--danger);
+  --darkened-bg:var(--teinte-pale); --selected-bg:var(--bg); --selected-row:var(--teinte-pale);
+  --button-bg:var(--marque); --button-fg:var(--sur-marque); --button-hover-bg:var(--marque);
+  --default-button-bg:var(--marque); --default-button-hover-bg:var(--marque);
+  --object-tools-fg:#fff; --object-tools-bg:var(--bandeau); --object-tools-hover-bg:var(--bandeau-fin);
+  --close-button-bg:var(--marque); --close-button-hover-bg:var(--marque);
+  --message-success-bg:var(--teinte-pale); --message-warning-bg:var(--teinte-pale); --message-error-bg:var(--teinte-pale);
+}
+html[data-mode="sombre"] {color-scheme:dark;}
+html[data-mode="clair"] {color-scheme:light;}
+html[data-mode] .messagelist .success {border-inline-start:3px solid var(--good);}
+html[data-mode] .messagelist .warning {border-inline-start:3px solid var(--warn);}
+html[data-mode] .messagelist .error {border-inline-start:3px solid var(--danger);}

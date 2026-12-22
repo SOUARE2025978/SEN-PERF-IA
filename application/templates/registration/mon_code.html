@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% if code_secours %}Votre code de secours{% else %}Votre mot de passe{% endif %} — SEN-PERF AI{% endblock %}
+{% block content %}
+<section class="card secours-panel" aria-labelledby="titre-secours">
+  <h1 id="titre-secours">{% if code_secours %}Votre code de secours{% else %}Votre mot de passe{% endif %}</h1>
+  {% if code_secours %}
+    {% include 'registration/code_secours.html' %}
+  {% else %}
+    <p id="aide-secours">Confirmez votre mot de passe pour consulter votre code de secours.</p>
+    <form method="post" class="stack">
+      {% csrf_token %}
+      <label for="confirmation-mdp">Votre mot de passe</label>
+      <div class="secours-champ">
+        <input id="confirmation-mdp" name="password" type="password" autocomplete="current-password" required{% if erreur %} aria-invalid="true" aria-describedby="erreur-secours"{% endif %}>
+        <button type="button" id="visibilite-mdp" aria-controls="confirmation-mdp" hidden>Afficher le mot de passe</button>
+      </div>
+      {% if erreur %}<p id="erreur-secours" role="alert">{{ erreur }}</p>{% endif %}
+      <button class="btn primary" type="submit">Afficher votre code</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script defer src="{% static 'js/visibilite-secours.js' %}"></script>{% endblock %}

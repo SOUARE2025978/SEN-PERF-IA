@@ -1,0 +1,105 @@
+/* Espace de travail et historique personnel */
+html body .content:has(.ia-page){padding:16px!important}
+html body .content .ia-page{display:grid;grid-template-columns:265px minmax(0,1fr);width:100%;max-width:1440px;min-height:0;height:calc(100dvh - 112px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);color:var(--ink)}
+.ia-page [hidden],.ia-widget [hidden]{display:none!important}
+.threads,.chat-work{display:flex;flex-direction:column;min-height:0;min-width:0}
+.threads{padding:18px 12px 12px;gap:12px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--card) 30%,var(--bg))}
+.threads-head,.thread-top,.thread-dialog form>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body .threads-head h2,html body .thread-dialog h2{font-size:15px!important;margin:0 4px!important}
+html body .threads .new-thread{justify-content:center;gap:6px;min-height:40px;font-size:13px!important}
+.new-thread span{font-size:18px;line-height:1}
+html body .threads input#thread-search{background:var(--card);height:37px;font-size:13px!important;width:100%!important;min-width:0}
+.thread-list{flex:1;overflow-y:auto;min-height:0;scrollbar-width:thin}
+.threads>small,.thread-list p{display:block;color:var(--muted);font-size:12px;line-height:1.5;padding:5px;overflow-wrap:anywhere}
+.ia-page button:is(.restore,.thread-row,.mobile-threads),.thread-menu button{font:inherit;cursor:pointer;background:none;color:inherit;outline-offset:-2px;border:0}
+.threads .thread-row,.thread-menu button{display:block;width:100%;padding:11px 10px;text-align:left;border-radius:9px}
+.thread-row strong,.thread-row small,.thread-top>strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.thread-row strong{font-size:13px;font-weight:600}
+.thread-row small{font-size:11px;color:var(--muted);margin-top:5px}
+.threads .thread-row:hover,.thread-menu button:hover,.thread-menu summary:hover{background:var(--bg)}
+.threads .thread-row[aria-current=true]{background:color-mix(in srgb,var(--accent) 11%,var(--card));box-shadow:inset 3px 0 var(--accent)}
+.ia-page button.restore{font-size:12px;color:var(--accent);text-decoration:underline}
+.thread-top{border-bottom:1px solid var(--line);padding:9px 18px;min-height:56px}
+.thread-top>strong{font-size:14px;flex:1}
+.thread-menu{position:relative;margin:0!important}
+.thread-menu summary,.ia-page button.mobile-threads{list-style:none;cursor:pointer;line-height:1;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px}
+.thread-menu summary{display:flex;letter-spacing:2px}
+.thread-menu summary::-webkit-details-marker{display:none}
+.thread-menu>div{position:absolute;right:0;top:40px;width:186px;padding:5px;background:var(--card);z-index:12;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px #07191419}
+.thread-menu button{font-size:13px}
+.thread-menu button[data-action=delete]{color:var(--danger)}
+.thread-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(400px,90vw);box-sizing:border-box}
+.thread-dialog::backdrop,.thread-shade{background:#061e2077}
+.thread-dialog input{width:100%}
+.thread-dialog form>div{justify-content:flex-end;margin-top:18px}
+.ia-page button.mobile-threads{display:none;font-size:21px}
+.chat-work .ia-page-fil{min-height:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:20px clamp(12px,3vw,42px)}
+.chat-work .ia-page-accueil{min-height:100%;gap:16px}
+html body .chat-work .ia-page-accueil h1{font-size:clamp(17px,1.5vw,23px)!important;text-wrap:balance;line-height:1.4!important}
+.chat-work .ia-page-bas{position:static;text-align:center;padding:8px clamp(12px,3vw,40px) 14px;background:var(--card)}
+.chat-work .ia-page-composer,.chat-work .ia-page-log{max-width:790px;margin:0 auto}
+.chat-work .ia-page-composer{background:var(--bg);box-shadow:none;text-align:left}
+.chat-work .ia-page-note{font-size:11px;line-height:1.4;margin-top:8px}
+html body .ia-page .ia-msg,html body .ia-widget .ia-msg{font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.ia-assistant{align-self:flex-start;max-width:100%;min-width:0}
+.chat-work .ia-assistant{padding-left:13px;border-left:3px solid color-mix(in srgb,var(--accent) 65%,var(--line))}
+.ia-assistant small{white-space:normal;overflow-wrap:anywhere}
+html body .ia-msg p{font-size:inherit!important;line-height:1.55!important}
+.ia-page .ia-user{margin-top:5px}
+html body .ia-composer textarea[data-ia-input]{height:var(--message-height,38px)!important;min-height:36px!important;max-height:132px;line-height:1.4!important}
+.ia-entete a.ia-bouton{display:grid;place-items:center}
+.ia-entete .ia-bouton svg{width:19px;height:19px}
+.ia-entete strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1050px){
+html body .content .ia-page{grid-template-columns:minmax(0,1fr)}
+.ia-page button.mobile-threads{display:inline-flex}
+.threads{display:none}
+.ia-page.list-open .threads{display:flex;position:fixed;z-index:220;inset:0 auto 0 0;background:var(--card);width:min(315px,89vw);padding-top:max(15px,env(safe-area-inset-top))}
+.thread-shade{position:fixed;inset:0;z-index:219}
+.thread-top{padding:7px 10px;gap:4px}
+}
+@media(max-width:700px){
+html body .content:has(.ia-page){padding:8px!important}
+.chat-work .ia-page-note{font-size:10px}
+.chat-work .ia-page-bas{padding:5px 10px max(10px,env(safe-area-inset-bottom))}
+html body .ia-composer textarea[data-ia-input]{font-size:16px!important}
+.ia-page .ia-page-accueil h1{overflow-wrap:anywhere}
+}
+html body #thread-search[type=search]{border:1px solid var(--line)!important;border-radius:9px!important;padding:0 11px!important;color:var(--ink)!important}
+html body #thread-search[type=search]:focus{outline:2px solid var(--accent)!important;outline-offset:1px}
+html body:has(.ia-page) #notice-list,html body:has(.ia-widget[data-state=open]) #notice-list{inset:68px 14px auto auto}
+html body:has(.list-open) #notice-list,html body:has(.thread-dialog[open]) #notice-list{display:none}
+@media(max-width:700px){html body:has(.ia-page) #notice-list,html body:has(.ia-widget[data-state=open]) #notice-list{inset:4px 8px auto 8px;width:auto}html body #notice-list a{font-size:12px;padding:10px!important}}
+
+/* Le journal et le catalogue utilisent les mêmes libellés en vue étroite. */
+html body .content .records-panel{min-width:0!important;width:100%;max-width:100%;box-sizing:border-box}
+html body .records-panel :is(.filter-bar,.pagination){min-width:0;display:flex!important;gap:10px;align-items:center;flex-wrap:wrap!important}
+html body .records-panel .filter-bar input{min-width:0!important;max-width:100%!important}
+html body .recommendation .inline-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:1080px){
+html body .content .records-panel .table-wrap{width:100%;overflow:visible}
+html body .content :is(.records-panel table,.records-panel tbody,.mobile-records,.mobile-records tbody){display:block!important;min-width:0!important;max-width:100%!important;width:100%!important}
+html body .content :is(.records-panel,.mobile-records) thead{display:none}
+html body .content :is(.records-panel,.mobile-records) tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);margin:12px 0;border-radius:12px;border:1px solid var(--line);padding:6px}
+html body .content :is(.records-panel,.mobile-records) tr td{display:block;min-width:0!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;padding:8px;text-align:left!important;line-height:1.4;border:none;color:var(--ink)}
+html body .content :is(.records-panel,.mobile-records) td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+html body .content :is(.records-panel,.mobile-records) td[data-label=Action]::before{content:none}
+html body .content :is(.records-panel,.mobile-records) td[data-label=Action]{align-self:end}
+html body .content :is(.records-panel,.mobile-records) td[colspan]{grid-column:1/-1}
+html body .content :is(.records-panel,.mobile-records) td .btn{max-width:100%;padding:6px 9px!important}
+}
+@media(max-width:470px){html body .content .records-panel .filter-bar input{flex:1 0 100%}}
+
+@media(max-width:1080px){
+html body .content .mobile-records td[data-label="Explication"],html body .content .mobile-records td[data-label="Justification"],html body .content .mobile-records td[data-label="Résumé à la création"],html body .content .mobile-records td[data-label="Segment"],html body .content .mobile-records td[data-label="Risque"]{grid-column:1/-1}
+html body .content .mobile-records td[data-label="Action"]::before{display:block;content:attr(data-label)}
+html body .content .mobile-records .tag{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+}
+html body .ia-msg .metric-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0!important;margin:0!important;font-variant-numeric:tabular-nums}
+.ia-msg .metric-row b{font-size:13px}
+.ia-msg .metric-row em{color:var(--muted);font-style:normal;font-size:12px}
+html body .ia-msg .chat-section{font-weight:700;margin:12px 0 7px!important}
+html body .ia-msg .chat-section:first-child{margin-top:0!important}
+html body .ia-assistant .metric-row+ p:not(.metric-row){margin-top:12px!important}
+html body .ia-composer textarea::placeholder{font-size:14px}
+@media(max-width:500px){html body .ia-composer textarea::placeholder{font-size:13px}}

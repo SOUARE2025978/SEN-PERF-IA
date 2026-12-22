@@ -1,0 +1,52 @@
+{% load senperf_format static %}
+<header class="pl-heading">
+  <div><p class="pl-overline">{{ active_company.name }}</p><h1>Tableau de bord</h1></div>
+  <div id="periode" class="periode-ventes"><span>Période d’analyse</span><nav class="pl-period" aria-label="Période d’analyse">
+    {% for d in day_choices %}<a href="?jours={{ d }}"{% if days == d %} aria-current="true"{% endif %}>{{ d }} jours</a>{% endfor %}
+  </nav></div>
+</header>
+<div class="pl-lead">
+  <section class="pl-balance" id="chiffre-d-affaires">{% include 'components/video_fond.html' %}
+    <div class="pl-balance-body"><p class="pl-overline">Chiffre d’affaires</p>
+    <strong class="pl-total">{{ selected.revenue|fcfa }}</strong>
+    {% if not selected.orders %}<p>Aucune vente terminée enregistrée sur ces {{ days }} jours.</p>{% endif %}
+    <p>Du {{ selected.start|date:'d/m/Y' }} au {{ selected.end|date:'d/m/Y' }}</p>
+    {% if selected.orders and selected.revenue_change is not None %}<p class="pl-change">{{ selected.revenue_change|pct }} par rapport aux {{ days }} jours précédents</p>{% if selected.quality.previous_days != selected.quality.sales_days %}<p class="activite-comparee">Jours avec ventes · {{ selected.quality.previous_days }} puis {{ selected.quality.sales_days }} sur {{ days }}</p>{% endif %}{% endif %}</div>
+    <div class="pl-foot"><div><b>{{ selected.orders|fmtint }}</b><span>Ventes terminées</span></div><div id="panier-moyen"><b>{% if selected.orders %}{{ selected.avg_basket|fcfa }}{% else %}—{% endif %}</b><span>Panier moyen</span></div></div>
+  </section>
+  <section class="pl-actions"><h2>Actions rapides</h2>
+    {% if can_write %}<a href="{% url 'sale_create' %}">{% include 'components/icon.html' with name='plus' %} <span>Enregistrer une vente</span></a>{% endif %}
+    {% if can_import %}<a href="{% url 'imports' %}">{% include 'components/icon.html' with name='download' %} <span>Importer des données</span></a>{% endif %}
+    {% if selected.orders %}<a href="{% url 'assistant' %}?jours={{ days }}">{% include 'components/icon.html' with name='spark' %} <span>Analyser mes ventes</span></a>{% elif journal_existant and can_write %}<a href="{% url 'sales_ledger' %}"><span>Vérifier les ventes enregistrées</span></a>{% endif %}
+    {% if not can_write %}<a href="{% url 'sales_ledger' %}">{% include 'components/icon.html' with name='sale' %} <span>Consulter les ventes</span></a>{% endif %}
+    <a href="{% url 'sales_ledger' %}">{% include 'components/icon.html' with name='sale' %} <span>Dernières ventes</span></a>
+    <a href="{% if category_share|length > 1 %}#repartition{% else %}{% url 'products' %}{% endif %}">{% include 'components/icon.html' with name='box' %} <span>Catégories de ventes</span></a>
+    <a href="{% url 'predictions' %}">{% include 'components/icon.html' with name='chart' %} <span>Prévisions des ventes</span></a>
+  </section>
+</div>
+{% if can_import %}
+<section class="business-strip" aria-label="Rentabilité de la période">
+ <a href="{% url 'finance' %}"><span>Marge brute</span><strong>{% if k.orders and not k.quality.cost_checks %}{{ k.margin|fcfa }}{% else %}À vérifier{% endif %}</strong></a>
+ <a href="{% url 'finance' %}"><span>Dépenses saisies</span><strong>{% if k.quality.expense_count %}{{ k.expenses|fcfa }}{% else %}Non renseignées{% endif %}</strong></a>
+ <a {% if k.loss %}class="negative"{% endif %} href="{% url 'diagnostic' %}"><span>Résultat estimé</span><strong>{% if k.result_ready %}{{ k.estimated_result|fcfa }}{% else %}Indisponible{% endif %}</strong></a>
+</section>{% endif %}
+<nav class="pl-indicators" aria-label="Indicateurs et détails">
+  {% if can_import %}<a href="{% url 'customers' %}">{% else %}<a href="{% url 'sales_ledger' %}">{% endif %}{% include 'components/icon.html' with name='people' %}<div><span id="clients-actifs">Clients actifs</span><b>{{ selected.active_customers|fmtint }}</b><small>Sur {{ days }} jours</small></div></a>
+  <a href="{% url 'stocks' %}">{% include 'components/icon.html' with name='box' %}<div><span id="unites-en-stock">Unités en stock</span><b>{% if k.stock_count %}{{ stock_total|fmtint }}{% else %}—{% endif %}</b><small>{% if k.stock_count %}{{ k.low_stock }} référence{{ k.low_stock|pluralize }} au seuil{% else %}Inventaire à renseigner{% endif %}</small></div></a>
+  <a href="{% url 'alerts' %}">{% include 'components/icon.html' with name='bell' %}<div><span id="alertes-ouvertes">Alertes ouvertes</span><b>{{ open_alerts }}</b><small>Situation actuelle</small></div></a>
+</nav>
+<section class="decision-desk" aria-label="Décision prioritaire">
+  <div><p class="pl-overline">À traiter</p>
+  {% if can_import and k.loss %}<h2>Résultat déficitaire</h2><p>Les charges saisies dépassent la marge brute. Contrôlez leur répartition.</p></div><a class="btn" href="{% url 'finance' %}">Examiner les charges →</a>
+  {% elif can_import and k.quality.cost_checks %}<h2>Coûts de vente à vérifier</h2><p>Le résultat et les simulations sont suspendus.</p></div><a class="btn" href="{% url 'sales_ledger' %}">Examiner les ventes →</a>
+  {% elif k.low_stock %}<h2>{{ k.low_stock }} référence{{ k.low_stock|pluralize }} au seuil de stock</h2><p>Vérifiez la quantité disponible avant de passer la prochaine commande.</p></div><a class="btn" href="{% url 'stocks' %}?etat=seuil">Voir les références →</a>
+  {% elif products_untracked %}<h2>{{ products_untracked }} inventaire{{ products_untracked|pluralize }} à compléter</h2><p>Une quantité renseignée permet de valider la vente de ces produits.</p></div><a class="btn" href="{% url 'stocks' %}?etat=manquant">Voir les produits →</a>
+  {% elif not journal_existant and can_import %}<h2>Enregistrer vos premières ventes</h2><p>Le journal de {{ active_company.name }} est vide. Ajoutez vos ventes pour calculer le chiffre d’affaires.</p></div><a class="btn" href="{% url 'imports' %}">Importer mes premières ventes →</a>
+  {% elif not selected.orders %}<h2>Aucune vente sur la période</h2><p>Consultez le journal pour vérifier les dates des opérations enregistrées.</p></div><a class="btn" href="{% url 'sales_ledger' %}">Ouvrir le journal →</a>
+  {% elif selected.revenue_change < 0 %}<h2>Recul du chiffre d’affaires de {{ selected.revenue_change|pct|cut:'-' }}</h2><p>Comparaison avec les {{ days }} jours précédents.</p></div><a class="btn" href="{% url 'assistant' %}?jours={{ days }}">Examiner l’évolution →</a>
+  {% else %}<h2>Suivi des ventes</h2><p>{{ selected.orders }} vente{{ selected.orders|pluralize }} sur les {{ days }} derniers jours.</p></div><a class="btn" href="{% url 'sales_ledger' %}">Consulter le journal →</a>{% endif %}
+</section>
+{% if can_import %}<details class="pl-exports"><summary>Exporter le bilan sur {{ days }} jours</summary><div>
+<a href="{% url 'dashboard_export' 'pdf' %}?jours={{ days }}">PDF</a><a href="{% url 'dashboard_export' 'xlsx' %}?jours={{ days }}">Excel</a><a href="{% url 'dashboard_export' 'csv' %}?jours={{ days }}">CSV</a><a href="{% url 'dashboard_export' 'json' %}?jours={{ days }}">JSON</a><a href="{% url 'dashboard_export' 'png' %}?jours={{ days }}">PNG</a><a href="{% url 'dashboard_export' 'html' %}?jours={{ days }}">HTML</a></div></details>{% endif %}
+
+

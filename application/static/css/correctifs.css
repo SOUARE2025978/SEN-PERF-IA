@@ -1,0 +1,189 @@
+/* Correctifs de finition (chargé en dernier) : formulaires, états, pages d'erreur, accessibilité. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Focus clavier toujours visible */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Barre latérale : le pied ne doit jamais être rogné ni chevaucher le menu */
+
+/* Icônes de la barre supérieure : taille et alignement homogènes */
+.top-icon{display:inline-grid;place-items:center;position:relative;color:var(--ink)}
+.top-icon .ui-icon{width:18px;height:18px}
+.top-icon .counter{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--danger);color:#fff;font-size:.75rem;line-height:18px;text-align:center;font-weight:700}
+.company-selector>span .ui-icon{width:16px;height:16px;color:var(--muted)}
+
+/* Petits boutons, étiquettes */
+.btn.small{min-height:32px!important;padding:5px 11px!important;font-size:.8125rem!important}
+.btn.ghost{border:1px solid var(--line)}
+.btn[disabled],.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.tag{white-space:nowrap}
+td form{margin:0}
+
+/* Formulaire de vente : une ligne = produit, quantité, prix, retrait */
+.sale-header-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.sl-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sl-field label,.sale-layout label{font-size:.875rem;font-weight:600;margin:0}
+.sl-field :is(input,select){width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.sl-field :is(input,select):focus{border-color:var(--accent)}
+.sl-field .errorlist,.sale-layout .errorlist{margin:0;padding:0;list-style:none;color:var(--danger);font-size:.8125rem}
+.sale-layout .sale-editor.sale-line{display:grid;grid-template-columns:minmax(0,2fr) minmax(80px,.7fr) minmax(110px,1fr);gap:12px 14px;align-items:start;padding:14px;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.sale-line .sl-remove{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;justify-self:start;font-size:.8125rem;color:var(--muted);font-weight:500;cursor:pointer}
+.sale-line .sl-remove input{width:16px;height:16px;min-height:0;accent-color:var(--danger)}
+.sale-line.removed{opacity:.5}
+.sale-line.removed .sl-field{text-decoration:line-through}
+.sale-line .stock-hint{grid-column:1/-1;margin:0;min-height:0}
+.sale-line .stock-hint:empty{display:none}
+.sale-line .short-stock{color:var(--danger);font-weight:700}
+#addLine{margin-top:4px}
+
+/* Équipe */
+.roles-aide{margin-top:18px;font-size:.875rem;color:var(--muted)}
+.roles-aide summary{cursor:pointer;color:var(--accent);font-weight:600}
+.roles-aide ul{padding-left:18px;line-height:1.7}
+.panel>.muted{margin:0 0 14px;font-size:.875rem}
+
+/* Pages d'erreur */
+.erreur-public{display:grid;place-items:center;min-height:100vh;padding:24px}
+.erreur-page{max-width:540px;margin:8vh auto;text-align:center;padding:24px}
+.erreur-code{font-size:clamp(3.5rem,12vw,6rem);font-weight:800;line-height:1;margin:0;color:var(--accent);letter-spacing:-3px}
+.erreur-page h1{font-size:1.75rem;margin:12px 0 8px}
+.erreur-texte{color:var(--muted);line-height:1.7;margin:0 0 22px}
+.erreur-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Tableaux : défilement horizontal propre sur mobile */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-wrap table{min-width:560px}
+
+/* Mobile */
+@media(max-width:760px){
+  .sale-header-fields{grid-template-columns:1fr}
+  .sale-layout .sale-editor.sale-line{grid-template-columns:1fr 1fr}
+  .sale-line .sl-product{grid-column:1/-1}
+  .page-head{flex-direction:column;align-items:stretch}
+  .page-head .btn{align-self:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Cibles tactiles confortables (liens texte, pastilles, exports) */
+@media (pointer:coarse),(max-width:760px){
+  .text-link,.count-pill,.pl-exports a,.pl-section-title a,.studio-open-assistant,.surface-heading a{display:inline-flex;align-items:center;min-height:40px}
+  .count-pill{min-width:40px;justify-content:center}
+}
+
+/* Import : étapes bien visibles */
+.import-alerte,.import-succes{margin:0 0 1rem;padding:.85rem 1rem;border-radius:10px;line-height:1.6}
+.import-alerte{background:#fff4d6;border:1px solid #e8c766;color:#5a4300}
+.import-succes{background:#e3f5ec;border:1px solid #8ccfae;color:#0b3d2a}
+.import-succes a{font-weight:700}
+.import-actions-haut{margin-bottom:1rem}
+.import-actions .muted{color:var(--muted)}
+
+/* Connexion : « Mot de passe oublié ? » centré sur son bloc, comme les boutons */
+.pl-access-form a.pl-access-help{display:block;text-align:center;margin:1rem 0 0}
+
+/* Compte : libellés de liens sur une seule ligne */
+.compte-lien span:first-child{white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:clamp(.92rem,3.8vw,1rem)}
+.modification-mdp h1{white-space:nowrap;overflow-wrap:normal;font-size:clamp(1.25rem,6vw,2rem)}
+.compte-identite h1{font-size:clamp(1.6rem,3.6vw,2.6rem)}
+.compte-identite p{font-size:1.05rem}
+
+/* ==========================================================================
+   BARRE LATÉRALE : une seule ligne par libellé, composition soignée
+   ========================================================================== */
+@media (min-width:64.001rem){
+  html body .app-shell{grid-template-columns:clamp(16.5rem,18vw,18rem) minmax(0,1fr)!important}
+}
+html body .app-shell .sidebar{--sb-accent:var(--nav-repere,#63d4aa);padding:22px 14px 14px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+html body .app-shell .sidebar .studio-brand{margin:2px 8px 24px!important}
+html body .app-shell .sidebar .studio-nav-label{display:block;margin:0 12px 10px!important;font-size:.6875rem!important;font-weight:700!important;letter-spacing:.16em!important;opacity:.72;white-space:nowrap}
+
+html body .app-shell .sidebar nav.nav-main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:3px!important;padding:0 2px 10px!important;margin:0!important;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,currentColor 30%,transparent) transparent}
+
+/* Ligne de menu (lien direct ou titre de groupe) */
+html body .app-shell .sidebar :is(.nav-main>a,.studio-group>summary){position:relative;display:flex!important;align-items:center;gap:11px!important;min-height:42px!important;padding:0 12px!important;border:0!important;border-radius:11px!important;font-size:.9375rem!important;font-weight:550!important;line-height:1.2!important;letter-spacing:0;white-space:nowrap!important;overflow:hidden;text-decoration:none;transition:background-color .16s ease,color .16s ease,transform .16s ease}
+html body .app-shell .sidebar :is(.nav-main>a,.studio-group>summary)>span:not(.ui-icon){flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .app-shell .sidebar :is(.nav-main>a,.studio-group>summary)>.ui-icon{width:20px!important;height:20px!important;flex:none;opacity:.88;transition:transform .16s ease,opacity .16s ease}
+html body .app-shell .sidebar :is(.nav-main>a,.studio-group>summary):hover{background:color-mix(in srgb,currentColor 9%,transparent)!important}
+html body .app-shell .sidebar :is(.nav-main>a,.studio-group>summary):hover>.ui-icon:first-child{opacity:1;transform:scale(1.08)}
+
+/* Lien actif : fond doux + repère vertical */
+html body .app-shell .sidebar .nav-main>a.active{background:color-mix(in srgb,currentColor 14%,transparent)!important;font-weight:700!important;border-left:0!important;box-shadow:none!important;padding-left:12px!important}
+html body .app-shell .sidebar .nav-main>a.active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--sb-accent)}
+html body .app-shell .sidebar .nav-main>a.active>.ui-icon:first-child{opacity:1;color:var(--sb-accent)}
+
+/* Groupes repliables */
+html body .app-shell .sidebar .studio-group{margin-top:2px!important}
+html body .app-shell .sidebar .studio-group>summary{cursor:pointer;list-style:none;padding-right:10px!important}
+html body .app-shell .sidebar .studio-group>summary::-webkit-details-marker{display:none}
+html body .app-shell .sidebar .studio-group>summary>.ui-icon:last-child{width:14px!important;height:14px!important;margin-left:auto;opacity:.6;transition:transform .2s ease}
+html body .app-shell .sidebar .studio-group[open]>summary>.ui-icon:last-child{transform:rotate(180deg)}
+html body .app-shell .sidebar .studio-group[open]>summary{font-weight:600!important}
+
+/* Sous-liens : filet vertical, une ligne, repère de page courante */
+html body .app-shell .sidebar .studio-group>div{display:flex;flex-direction:column;gap:1px;margin:3px 0 8px 21px!important;padding:0 0 0 10px!important;border-left:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+html body .app-shell .sidebar .studio-group>div>a{position:relative;display:block!important;min-height:36px!important;padding:0 12px!important;border:0!important;border-radius:9px!important;font-size:.875rem!important;font-weight:500!important;line-height:36px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;text-decoration:none;opacity:.86;transition:background-color .16s ease,opacity .16s ease}
+html body .app-shell .sidebar .studio-group>div>a:hover{opacity:1;background:color-mix(in srgb,currentColor 9%,transparent)!important}
+html body .app-shell .sidebar .studio-group>div>a.active{opacity:1;font-weight:700!important;background:color-mix(in srgb,currentColor 14%,transparent)!important;box-shadow:none!important;border:0!important;padding-left:12px!important}
+html body .app-shell .sidebar .studio-group>div>a.active::before{content:"";position:absolute;left:-11px;top:50%;width:3px;height:16px;margin-top:-8px;border-radius:3px;background:var(--sb-accent)}
+
+/* Pied : carte utilisateur */
+html body .app-shell .sidebar .studio-sidebar-bottom{display:flex!important;flex-direction:column;align-items:stretch!important;gap:10px;flex:none;margin:0!important;padding:12px 2px 0!important;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)!important}
+.sb-user{width:100%;display:flex;align-items:center;gap:11px;min-width:0;padding:8px 10px;border-radius:12px;color:inherit;text-decoration:none;background:color-mix(in srgb,currentColor 7%,transparent);transition:background-color .16s ease}
+.sb-user:hover{background:color-mix(in srgb,currentColor 13%,transparent)}
+.sb-avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--sb-accent,#63d4aa);color:#06281d;font-size:.8125rem;font-weight:800;letter-spacing:.02em}
+.sb-meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.sb-meta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.875rem;font-weight:650;color:inherit!important}
+.sb-meta small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.75rem;opacity:.72}
+.sb-made{display:flex;align-items:center;gap:8px;margin:0;padding:0 6px;font-size:.75rem;white-space:nowrap;opacity:.68}
+@media (max-height:760px){.sb-made{display:none}}
+
+/* Tiroir mobile : mêmes règles, largeur confortable */
+@media (max-width:64rem){html body .app-shell .sidebar{width:min(19rem,88vw)!important}}
+@media (prefers-reduced-motion:reduce){html body .app-shell .sidebar *{transition:none!important}}
+
+
+/* ===== Menu du profil (barre supérieure) : carte d'identité + actions iconées ===== */
+html body .topbar .profile-menu{position:relative}
+html body .topbar .profile-menu>summary{border-radius:999px;outline-offset:3px;transition:box-shadow .15s}
+html body .topbar .profile-menu>summary:hover,html body .topbar .profile-menu[open]>summary{box-shadow:0 0 0 3px color-mix(in srgb,var(--teinte,#159451) 22%,transparent)}
+html body .topbar .profile-menu .profile-items{
+  position:absolute;right:0;top:calc(100% + 12px);z-index:60;width:19.5rem;max-width:calc(100vw - 1.5rem);min-width:0;padding:0;overflow:hidden;
+  border:1px solid var(--line);border-radius:16px;background:var(--card);
+  box-shadow:0 24px 56px -12px rgba(11,25,48,.28),0 4px 14px rgba(11,25,48,.08);animation:pm-in .16s ease-out}
+html body .topbar .profile-menu .profile-items::before{content:"";position:absolute;top:-6px;right:17px;width:12px;height:12px;rotate:45deg;
+  background:var(--teinte-pale,var(--card));border-left:1px solid var(--line);border-top:1px solid var(--line);border-radius:3px 0 0 0}
+@keyframes pm-in{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.pm-head{display:flex;align-items:center;gap:13px;padding:18px 18px 16px;background:linear-gradient(180deg,var(--teinte-pale,#eef6f1),var(--card));border-bottom:1px solid var(--line)}
+.pm-avatar{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;font-size:1.0625rem;font-weight:800;letter-spacing:.03em;color:#fff;
+  background:linear-gradient(145deg,var(--teinte,#159451),color-mix(in srgb,var(--teinte,#159451) 55%,#0b1930));box-shadow:0 0 0 3px var(--card),0 0 0 4px color-mix(in srgb,var(--teinte,#159451) 40%,transparent)}
+.pm-id{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.pm-id b{display:block;max-width:100%;font-size:1rem;line-height:1.25;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.pm-role{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:.6875rem;font-weight:700;letter-spacing:.03em;white-space:nowrap;
+  color:var(--teinte,#159451);background:color-mix(in srgb,var(--teinte,#159451) 13%,transparent);border:1px solid color-mix(in srgb,var(--teinte,#159451) 28%,transparent)}
+html body .topbar .pm-id small{display:block;max-width:100%;margin:0;font-size:.75rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-list{display:flex;flex-direction:column;gap:2px;padding:8px}
+.pm-list-sep{border-top:1px solid var(--line)}
+html body .topbar .pm-list a,html body .topbar .pm-logout{
+  display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:10px 12px;border:0;border-radius:10px;background:transparent;
+  font:inherit;font-size:.9rem;font-weight:600;line-height:1.2;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background .12s,color .12s}
+html body .topbar .pm-list a span,html body .topbar .pm-logout span{white-space:nowrap}
+html body .topbar .pm-list a .ui-icon,html body .topbar .pm-logout .ui-icon{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;
+  color:var(--teinte,#159451);background:color-mix(in srgb,var(--teinte,#159451) 11%,transparent);transition:background .12s,color .12s}
+html body .topbar .pm-list a:hover,html body .topbar .pm-list a:focus-visible{background:var(--teinte-pale,rgba(0,0,0,.05));color:var(--ink)}
+html body .topbar .pm-list a:hover .ui-icon,html body .topbar .pm-list a:focus-visible .ui-icon{background:var(--teinte,#159451);color:#fff}
+.pm-foot{margin:0;padding:8px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--muted) 5%,var(--card))}
+html body .topbar .pm-logout{color:#b42318;font-weight:700}
+html body .topbar .pm-logout .ui-icon{color:#b42318;background:color-mix(in srgb,#d92d20 11%,transparent)}
+html body .topbar .pm-logout:hover,html body .topbar .pm-logout:focus-visible{background:color-mix(in srgb,#d92d20 10%,transparent)}
+html body .topbar .pm-logout:hover .ui-icon,html body .topbar .pm-logout:focus-visible .ui-icon{background:#d92d20;color:#fff}
+html[data-theme="nuit"] body .topbar .pm-logout,html[data-theme="nuit"] body .topbar .pm-logout .ui-icon{color:#ff8a80}
+html body .topbar .pm-list a:focus-visible,html body .topbar .pm-logout:focus-visible{outline:2px solid var(--teinte,#159451);outline-offset:-2px}
+@media (max-width:30rem){html body .topbar .profile-menu .profile-items{position:fixed;left:.75rem;right:.75rem;top:4.25rem;width:auto;max-width:none}
+  html body .topbar .profile-menu .profile-items::before{display:none}}
+@media (prefers-reduced-motion:reduce){html body .topbar .profile-menu .profile-items{animation:none}}
+
+/* ===== Page de connexion : titre « Connexion » et phrase d'accroche centrés dans leur bloc ===== */
+html body .pl-access-form>h1,html body .pl-access-form>h1+p{text-align:center}
+html body .pl-access-form>h1{margin:.1rem 0 .5rem}
+html body .pl-access-form>h1+p{max-width:30ch;margin-inline:auto}

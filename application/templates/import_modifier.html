@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Corriger — SEN-PERF AI{% endblock %}{% block content %}
+<div class="page-head"><div><h1>Corriger un enregistrement</h1><p>{{ spec.label }}</p></div></div>
+<div class="panel narrow"><form method="post" class="stack">{% csrf_token %}{{ form.as_p }}<div class="imp-actions"><button class="btn primary">Enregistrer</button><a class="btn ghost" href="{% url 'dataset_browse' dataset %}">Annuler</a></div></form></div>{% endblock %}

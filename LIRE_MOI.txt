@@ -1,0 +1,149 @@
+﻿SEN-PERF AI   /   Premier démarrage
+
+Extrayez le dossier complet et double-cliquez sur OUVRIR.cmd.
+Sur une nouvelle installation, choisissez S’inscrire, créez votre identifiant
+et configurez votre entreprise. Aucun compte, mot de passe ou établissement
+n’est fourni. Les modèles CSV contiennent uniquement les en-têtes.
+
+Lors d’une mise à jour, les comptes et entreprises enregistrés restent en place.
+Le premier démarrage retire les anciens raccourcis personnalisés, commandes
+de création prédéfinie et aperçus uniquement si leur contenu est resté identique
+à celui de la version précédente. Il ne modifie aucune donnée utilisateur.
+
+Consultez GUIDE_OLLAMA.txt pour activer votre assistant et tester ses réponses.
+
+Nouveautés et questions à essayer dans GUIDE_ASSISTANT.txt
+Si vous utilisez déjà qwen2.5:3b, conservez application\.ollama-model et relancez
+Ollama. Le modèle installé sur votre ordinateur reste utilisable.
+Dans PowerShell, lancez .\OUVRIR.cmd depuis le dossier contenant ce fichier.
+
+SEN-PERF AI   |   Installation neutre   •   17 décembre 2026
+
+MISE À JOUR WINDOWS
+
+1. Fermez SEN-PERF avec Ctrl+C. Copiez toute votre installation dans un dossier de sauvegarde. Conservez notamment application\.env, .local_secret, db.sqlite3 ou votre base personnalisée, les imports et les médias. Si vous utilisez PostgreSQL, créez une sauvegarde avec pg_dump.
+2. Extrayez l’archive. Pour conserver vos données, fusionnez son dossier SEN_PERF_AI avec celui de votre installation au niveau de OUVRIR.cmd. Remplacez les fichiers du programme. Ne supprimez pas le dossier existant. Dans une installation neuve, extrayez simplement le dossier complet.
+3. Lancez OUVRIR.cmd. Python 3.12 est nécessaire. Laissez le programme vérifier la base et appliquer les migrations 0016 à 0018.
+4. Vérifiez d’abord les ventes historiques dans Diagnostic. Les lignes rattachées aux anciens lots d’import sont marquées à vérifier car leur coût provenait du catalogue. Leurs valeurs d’origine sont conservées. Les anciens canaux « Boutique » peuvent correspondre à l’ancienne valeur par défaut.
+5. Préparez un fichier de ventes reprenant les mêmes références, clients, dates, produits, quantités et prix unitaires. Ajoutez les colonnes unit_cost (coût à la date de vente) et channel (canal). Utilisez le mode Ajouter et contrôlez la prévisualisation. Les données correspondantes peuvent compléter les coûts non vérifiés sans doubler le CA. Une référence ou quantité différente peut créer une nouvelle vente ou ligne. Vérifiez les écarts avant confirmation. Ne remplacez pas tout le registre pour corriger un seul lot.
+6. Les anciens rapports PDF et les anciennes discussions conservent leurs chiffres. Après contrôle des imports, régénérez le rapport et relancez l’analyse.
+
+LECTURE DES INDICATEURS
+
+Le résultat estimé est la marge brute moins les dépenses enregistrées. Vérifiez que les coûts et les charges ne sont pas comptés deux fois. Ce résultat ne remplace pas un bilan comptable. Sans ventes ni coûts vérifiables, la marge reste indisponible. Sans dépenses, le résultat n’est pas calculé. Une absence de ventes enregistrées ne permet pas d’affirmer une chute de 100 %.
+Le score interne combine rentabilité (40 %), évolution commerciale (30 %), stocks (20 %) et objectif actif (10 %). Les deux premières dimensions sont obligatoires. Les poids disponibles sont renormalisés. Un déficit plafonne le score à 49. Ce barème de prudence reste à calibrer sur votre secteur. La couverture du barème ne mesure ni la complétude du fichier ni la probabilité de réussite.
+Dans Clients, le rang de chaque acheteur dépend de la récence, du nombre de commandes et du montant, relativement aux autres acheteurs de la période. Le classement exige au moins cinq acheteurs identifiés. Une fiche sans achat sur la période ne prouve pas la perte d’un client.
+Dans Prévisions, déclarez vos fermetures habituelles et exceptionnelles avant le calcul. Une date manquante non expliquée interrompt la série historique. Les jours déclarés fermés sans ventes valent zéro. Les autres événements locaux ne sont pas anticipés sans données. Les fourchettes quotidiennes exigent dix jours de test observés. Elles restent indicatives. Ouvrez une ancienne prévision dans Derniers calculs pour comparer les jours échus avec les ventes saisies.
+Dans Recommandations, choisissez Planifier ou Créer un plan d’action mesurable. Fixez un responsable et un objectif en F CFA. Pour suivre les frais de transport, sélectionnez Dépenses puis Transport. La référence est figée à la création. La mesure commence le lendemain pour la durée sélectionnée. Revenez à cette même durée après l’échéance pour consulter l’écart observé et l’atteinte de la cible. Le résultat peut évoluer avec les corrections d’import. Il ne prouve pas à lui seul l’efficacité causale de la décision.
+
+PROTECTION DU COMPTE
+
+L’e-mail d’inscription contient l’identifiant et le lien de continuation. Consultez votre code de secours séparément dans Profil → Sécurité et accès, après confirmation du mot de passe. Enregistrez-le dans un gestionnaire de mots de passe. Un changement de mot de passe le rend caduc.
+Pour activer la double authentification, ouvrez Profil → Double authentification. Ajoutez une clé manuelle dans votre application TOTP sur téléphone. Sélectionnez SHA-1, 6 chiffres et 30 secondes. L’activation invalide l’ancien code de secours. Enregistrez le nouveau avant de fermer votre session. Un code temporaire ne peut servir qu’une fois. Attendez le code suivant si vous venez de l’utiliser.
+En cas de perte du téléphone, utilisez votre mot de passe puis le code de secours dans l’écran de vérification. Cette opération dissocie l’ancien téléphone. Réactivez la protection. Sauvegardez impérativement .local_secret et la valeur de SECRET_KEY avec les précautions nécessaires pour restaurer l’accès.
+Sur SQLite, OUVRIR.cmd sauvegarde la base existante avant migration. Le serveur local sauvegarde aussi la base lorsque la date change, avec contrôle horaire. Une copie temporaire de contrôle est restaurée et vérifiée. Les fichiers sont conservés dans application\sauvegardes. Surveillez le disque et gardez une copie chiffrée hors du PC. PostgreSQL doit disposer de sa propre tâche planifiée pg_dump et de tests pg_restore.
+Les sauvegardes contiennent des informations privées. Lisez aussi application\CONFORMITE_ET_LIMITES.md avant d’utiliser des données réelles.
+
+Nouveau • Agent de performance
+
+Après le démarrage, ouvrez Assistant IA, puis « Analyser ma performance ». Dans un fil déjà ouvert, écrivez « Analyse ma performance » ou ouvrez une nouvelle discussion. Vous pouvez également utiliser le bouton flottant.
+
+Exemples
+• Pourquoi mon chiffre d’affaires baisse-t-il ?
+• Et sur 7 jours ?
+• Analyse mes dépenses et ma marge.
+• Et si je réduis mes charges de 10 % ?
+
+L’agent compare les données enregistrées sur deux périodes consécutives de même durée. La période du tableau de bord est utilisée par défaut. Une question datée ne la modifie pas. Ouvrez les indicateurs comparés, les autres pistes et les limites sous la réponse. Les titres soulignés ouvrent les pages de l’application dans la période du tableau de bord. Les réponses archivées conservent leurs chiffres d’origine. Reposez la question après un import pour actualiser le diagnostic.
+
+Les calculs locaux et le choix des analyses par règles fonctionnent sans clé. L’agent ne modifie aucune donnée métier. Les pistes proposées doivent être vérifiées. Les effets de volume et de panier décomposent un écart, sans établir sa cause commerciale. La simulation applique le taux au poste indiqué ou à toutes les dépenses saisies, à ventes et coûts de vente constants. Une projection exige une prévision à jour testée sur une période réservée. Le stock est l’état actuel.
+
+MODÈLE LOCAL
+Utilisez CONFIGURER_OLLAMA.cmd puis ouvrez Assistant IA.
+Le chat utilise le serveur Ollama local et les calculs de SEN-PERF.
+
+Période commune aux analyses
+
+Sélectionnez 7, 30, 90, 180 ou 365 jours dans Tableau de bord. Le jour actuel est inclus. Le choix est conservé pour cette entreprise pendant la session. La valeur initiale est 30 jours. Le lien Modifier vous ramène à la sélection. Une question avec des dates explicites dans l’assistant ne change pas votre sélection.
+
+Le journal, les ventes par produit, les achats des clients, les dépenses, le diagnostic, les scores, les alertes, les recommandations, les simulations et les nouveaux rapports utilisent le même intervalle. Les archives gardent leurs dates d’origine. Les fiches clients et produits restent accessibles. Le stock est l’inventaire actuel. La couverture estimée correspond aux unités disponibles divisées par les ventes moyennes par jour sur la durée choisie.
+
+Les prévisions exigent une série exploitable d’au moins 30 jours dans la sélection. La durée future à prévoir est distincte de la durée historique. Le contrôle statistique des dépenses demande au moins huit jours de dépenses enregistrées.
+
+Dans Vos données enregistrées, le total porte sur tout l’historique. Consulter ouvre les ventes et les dépenses de la période. Tout l’historique permet de vérifier les données plus anciennes. La suppression par type reste globale et nécessite une confirmation. Conservez une copie de votre ancienne installation avant la migration. Les anciennes références de prix externes sont retirées du catalogue, les unités et les prix de vente sont conservés.
+
+1. Démarrer ou mettre à jour
+
+Installez Python 3.12 avec le lanceur Windows « py ». Extrayez l’archive entière dans un dossier local, par exemple C:\SENPERF. Double-cliquez sur OUVRIR.cmd. La première installation télécharge les dépendances. Gardez la fenêtre ouverte. Le navigateur ouvre http://127.0.0.1:8000/connexion/.
+
+Pour conserver votre installation, arrêtez son serveur avec Ctrl+C, sauvegardez votre dossier et, si vous utilisez PostgreSQL, votre base. Fusionnez le contenu du nouveau dossier SEN_PERF_AI avec l’ancien à l’emplacement de OUVRIR.cmd. Remplacez les fichiers du programme. Conservez votre .env, votre .local_secret, vos données et vos fichiers importés. L’archive ne contient pas de base de travail active. Lancez OUVRIR.cmd.
+
+
+2. Activer les confirmations d’inscription
+
+Après le premier démarrage, arrêtez le serveur avec Ctrl+C. Double-cliquez sur CONFIGURER_EMAIL.cmd et choisissez le service de votre entreprise. Ce réglage se fait une fois sur le poste qui héberge SEN-PERF AI.
+
+1 — Gmail. Saisissez l’adresse expéditrice puis un mot de passe d’application Google. La validation en deux étapes doit être activée et les mots de passe d’application autorisés pour ce compte.
+2 — Brevo. Saisissez l’adresse d’expédition vérifiée, l’identifiant SMTP et la clé SMTP fournis par Brevo. Une clé API ne convient pas ici.
+
+Le programme teste la remise avec STARTTLS sur le port 587 avant de modifier le fichier .env. Les secrets sont saisis sur le poste et conservés dans .env. Protégez ce fichier. Ne l’envoyez à personne.
+
+Vérifiez la réception du test envoyé à l’expéditeur, y compris dans les courriers indésirables. Relancez OUVRIR.cmd. L’inscription utilise l’adresse saisie par le nouvel utilisateur. En cas d’échec, utilisez « E-mail de confirmation non reçu ? » sur la page de connexion. L’acceptation par le serveur ne garantit pas le classement dans la boîte de réception.
+
+Avec un autre fournisseur, configurez les variables EMAIL_HOST, EMAIL_PORT, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, EMAIL_USE_TLS, EMAIL_USE_SSL et DEFAULT_FROM_EMAIL dans application\.env selon ses instructions. Ne partagez jamais ce fichier. Le lien généré en local sur 127.0.0.1 doit être ouvert sur le même ordinateur. Pour un accès depuis un autre appareil, il faut une adresse de déploiement accessible en HTTPS.
+
+Le courriel d’inscription indique l’identifiant choisi. Le code de secours est consultable séparément dans votre profil. Le lien « Continuer vers votre entreprise » expire après 24 heures ou dès la prochaine connexion. Les liens des versions antérieures ne sont plus valables. Utilisez votre identifiant et votre mot de passe pour vous connecter ou demandez un renvoi.
+
+Enregistrez le code dans votre gestionnaire de mots de passe sans le partager. Il peut servir une seule fois, dans « Mot de passe oublié ? ». Il devient invalide après un changement de mot de passe. Ouvrez votre profil pour consulter le code en cours. Si l’envoi SMTP est activé, laisser le champ du code vide demande un lien de réinitialisation pour un compte déjà utilisé.
+
+Pour un déploiement web, PUBLIC_URL dans .env doit correspondre à votre propre adresse HTTPS publique et à l’hôte autorisé. En local, laissez ce paramètre vide et ouvrez le lien sur le PC qui héberge l’application.
+
+3. Lire les indicateurs
+
+Choisissez 7, 30, 90, 180 ou 365 jours. Les indicateurs de vente, la courbe, les catégories et les exports portent sur cette durée. Le trait pointillé compare les ventes à la période précédente de même durée. Le tableau détaillé donne les valeurs de chaque intervalle. Sur les périodes longues, la dernière tranche peut être plus courte. Le stock et les notifications décrivent la situation actuelle.
+
+Dans Rapports, vérifiez la période du tableau de bord, enregistrez le rapport puis téléchargez le PDF. Les anciens PDF archivés restent inchangés. Les coûts ou les dépenses absents réduisent la fiabilité du résultat estimé.
+
+4. Suivre les changements
+
+Les notifications apparaissent dans l’application ouverte. La cloche et le centre d’alertes se mettent à jour au retour sur l’onglet et toutes les 20 secondes. Un clic sur la situation ouvre la vue concernée. Une alerte lue reste active jusqu’à correction de sa cause. Après correction, elle quitte la liste active et rejoint l’historique.
+
+Les prévisions demandent une série exploitable d’au moins 30 jours et des ventes récentes. Le modèle recalcule la projection après mise à jour des ventes. La simulation réagit aux valeurs saisies. La maturité digitale dépend des réponses au questionnaire. L’enregistrement d’une simulation ou d’une évaluation reste volontaire.
+
+L’assistant reprend la période du tableau de bord. Essayez « Pourquoi mon chiffre d’affaires évolue-t-il ? » puis « Et sur 7 jours ? ». Cliquez en dehors de la fenêtre pour la réduire. La base de l’application conserve les échanges par compte et entreprise. « Nouvelle discussion » démarre un autre fil sans effacer le précédent. Sur ordinateur, la liste de gauche permet de retrouver un titre ou un message. Sur mobile, utilisez l’icône d’historique. Le menu à trois points permet de renommer, télécharger en texte ou supprimer une discussion avec confirmation. Les réponses anciennes restent datées et ne sont pas recalculées. Pour reprendre une discussion sur un autre appareil, utilisez le même compte sur le même serveur.
+
+Pour reprendre un ancien échange local, utilisez le navigateur, le profil du navigateur, l’adresse et le port habituels. Dans Assistant IA, sélectionnez « Récupérer les anciens échanges de ce navigateur » si cette option apparaît. Après confirmation, la copie est transférée dans la base et retirée du stockage local. Les messages précédemment effacés ne peuvent pas être récupérés. Les réponses importées ne servent pas de contexte au modèle.
+
+Déconnectez-vous sur un poste partagé. Protégez la base et ses sauvegardes, qui contiennent désormais les conversations. Supprimer un import ne supprime pas les anciens échanges qui en mentionnent des chiffres. Supprimez aussi les discussions concernées si nécessaire. Les calculs locaux fonctionnent sans modèle externe. Les réponses libres supplémentaires dépendent du moteur IA configuré dans votre installation.
+
+Mise à jour du 11 décembre 2026
+
+Le questionnaire de maturité présente une ligne par question et trois réponses possibles. Une seule réponse est enregistrée par ligne. Les questions détaillées figurent sous le tableau.
+
+Le diagnostic indique le nombre de jours avec une vente, les ventes sans client identifié et les ventes dont un coût est à vérifier. Un coût nul ou négatif sur une vente positive ou sur une de ses lignes suspend l’évaluation de la marge pour cette période. Les données d’origine restent consultables. L’assistant peut répondre à « Mes données sont-elles fiables sur 90 jours ? » et « Quels canaux génèrent mon chiffre d’affaires ce mois-ci ? ».
+
+La migration exécutée par OUVRIR.cmd crée une file de confirmations. L’application tente un envoi après l’inscription. Si le serveur SMTP refuse la remise, ou si la connexion Internet est coupée, elle conserve le message en attente. Avec le lanceur Windows ouvert, elle reprend les tentatives, avec un délai croissant de 1 à 30 minutes. Les messages en attente sont conservés entre deux démarrages. Pour activer le compte expéditeur Gmail, utilisez CONFIGURER_EMAIL.cmd sur le PC puis redémarrez OUVRIR.cmd. Vérifiez le message de test dans votre boîte et les courriers indésirables. Pour un déploiement avec un autre lanceur, exécutez en parallèle « python manage.py traiter_confirmations --continu ».
+
+Révision du diagnostic et des prévisions
+
+
+Choisissez une des 14 régions du Sénégal. Le pays, la devise et les deux seuils ne sont plus demandés. Les paramètres antérieurs restent conservés. Les nouvelles fiches utilisent XOF et des seuils par défaut de 10 % pour le recul du CA et 10 unités pour le stock. Pour une ancienne fiche dont le lieu ne correspond pas à une région, sélectionnez la région au prochain enregistrement. Les anciens doublons éventuels ne sont ni fusionnés ni supprimés. Un identifiant ENT reste attaché à chaque fiche.
+
+Le bilan Excel des imports inclut les lignes acceptées et le nombre de corrections parmi elles. Le calcul d’un prix à partir du montant et de la quantité, la suppression d’espaces ou la normalisation monétaire ne comptent qu’une fois par ligne. Le remplacement est annulé si une ligne est invalide.
+
+Dans Diagnostic, les deux fenêtres ont chacune la durée sélectionnée. Un tiret indique une donnée insuffisante. Les clients sont distincts et identifiés. Le panier moyen correspond au CA divisé par le nombre de ventes terminées. Les jours sans ventes enregistrées peuvent correspondre à une absence de données. Le graphique Auto choisit des barres jusqu’à dix points ou quand moins de 60 % des intervalles comportent des ventes. Sinon il choisit une courbe. Les préférences déjà enregistrées restent prioritaires.
+
+Le test des nouvelles prévisions utilise les derniers 15 % de la série, avec un minimum de cinq jours. Les modèles sont comparés par erreur absolue moyenne sur une portion antérieure. Le modèle retenu est testé sur les jours réservés puis ajusté à la série complète pour prévoir. La MAPE exclut les jours nuls. Les erreurs passées ne garantissent aucune précision future.
+
+
+Mise à jour du 12 décembre 2026
+
+Après un échec de remise du courriel, aucun message d’échec ne s’affiche sous Connexion. La file conserve la demande. Le lien « E-mail de confirmation non reçu ? » permet de demander un nouvel essai.
+
+Prévisions
+
+Les erreurs du test indépendant sont comparées à celles obtenues en répétant la dernière semaine connue avant le test. Les jours de fermeture déclarés et sans saisie restent exclus du calcul des erreurs de test. Le pourcentage des erreurs absolues cumulées par rapport au CA testé complète l’erreur moyenne par jour. Si le test est trop court ou si le modèle ne dépasse pas la référence hebdomadaire, l’application le signale.
+RÉPARATION DE PIP
+Au lancement, la disponibilité de pip est vérifiée dans application\.venv.
+Si nécessaire, Python restaure pip à partir de ses propres fichiers.
+Gardez la connexion Internet pour le téléchargement des dépendances manquantes.

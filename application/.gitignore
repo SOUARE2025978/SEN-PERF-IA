@@ -1,0 +1,10 @@
+.env
+.local_secret
+db.sqlite3
+env/
+.venv/
+.imports_pending/
+staticfiles/
+__pycache__/
+*.py[cod]
+*.log

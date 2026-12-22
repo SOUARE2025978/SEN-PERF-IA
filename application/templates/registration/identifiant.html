@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Votre identifiant — SEN-PERF AI{% endblock %}
+{% block public %}<main class="auth-page"><section class="auth-card auth-identifiant">
+<div class="brand center auth-logo">{% include 'components/logo.html' %}</div>
+<h1>Choisissez votre identifiant</h1>
+<p class="muted">Sélectionnez une proposition ou saisissez votre propre identifiant.</p>
+<div class="pref-actions identifiants-propositions" aria-label="Identifiants proposés">{% for nom in choix %}
+<button class="btn" type="button" data-identifiant="{{ nom }}">{{ nom }}</button>{% endfor %}</div>
+<form method="post" class="stack">{% csrf_token %}{{ form.as_p }}
+<button class="btn primary wide" type="submit">Créer votre compte</button></form>
+</section></main>{% endblock %}
+{% block scripts %}<script>
+const champ = document.getElementById('id_identifiant');
+document.querySelectorAll('[data-identifiant]').forEach(function (bouton) {
+  bouton.addEventListener('click', function () { champ.value = bouton.dataset.identifiant; champ.focus(); });
+});
+</script>{% endblock %}

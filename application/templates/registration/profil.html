@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Votre compte — SEN-PERF AI{% endblock %}
+{% block content %}
+<div class="compte-espace">
+  <header class="compte-identite">
+    <span class="compte-avatar" aria-hidden="true">{{ user.first_name|default:user.username|slice:':1'|upper }}{{ user.last_name|slice:':1'|upper }}</span>
+    <div><h1>{{ user.get_full_name|default:user.username }}</h1><p>{% if active_company %}{{ active_membership.get_role_display }}{% else %}Aucune entreprise rattachée{% endif %}</p></div>
+  </header>
+  <div class="compte-grille">
+    <section class="compte-carte" aria-labelledby="infos-personnelles">
+      <h2 id="infos-personnelles">Informations personnelles</h2>
+      <dl class="compte-infos">
+        <div><dt>Nom complet</dt><dd>{{ user.get_full_name|default:"Non renseigné" }}</dd></div>
+        <div><dt>Identifiant</dt><dd>{{ user.identifiant_connexion.valeur|default:user.username }}</dd></div>
+        <div><dt>Adresse e-mail</dt><dd>{{ user.email|default:"Non renseignée" }}</dd></div>
+      </dl>
+    </section>
+    <section class="compte-carte" aria-labelledby="securite-compte">
+      <h2 id="securite-compte">Sécurité et accès</h2>
+      <a class="profile-link" href="{% url 'password_change' %}"><span>Modifier votre mot de passe</span></a>
+      <a class="profile-link" href="{% url 'mon_code' %}"><span>Votre code de secours</span></a>
+      <a class="profile-link" href="{% url 'double_acces' %}"><span>Double authentification</span></a>
+    </section>
+    <section class="compte-carte" aria-labelledby="entreprise-compte">
+      <h2 id="entreprise-compte">Votre entreprise</h2>
+      {% if active_company %}<dl class="compte-infos"><div><dt>Entreprise active</dt><dd>{{ active_company.name }}</dd></div><div><dt>Rôle</dt><dd>{{ active_membership.get_role_display }}</dd></div></dl>
+      <a class="btn primary profile-go" href="{% url 'dashboard' %}"><span>Ouvrir le tableau de bord</span></a>
+      {% else %}<a class="btn primary profile-go" href="{% url 'company_setup' %}"><span>Configurer votre entreprise</span></a>{% endif %}
+    </section>
+    {% if active_company %}<section class="compte-carte" aria-labelledby="apparence-compte">
+      <h2 id="apparence-compte">Apparence</h2><p>Couleurs, taille du texte et présentation des graphiques.</p>
+      <a class="btn primary profile-go" href="{% url 'preferences' %}"><span>Ouvrir les préférences</span></a>
+    </section>{% endif %}
+  </div>
+</div>
+{% endblock %}

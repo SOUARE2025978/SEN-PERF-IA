@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% load senperf_format %}
+{% block title %}Produits — SEN-PERF AI{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Produits</h1><p>Prix, volumes vendus et chiffre d’affaires par référence.</p></div>
+{% if active_membership.role == 'admin' or active_membership.role == 'manager' or active_membership.role == 'director' %}<a class="btn primary" href="{% url 'product_create' %}">+ Ajouter un produit</a>{% endif %}</div>
+<section class="panel records-panel">
+  <form method="get" class="filter-bar recherche-liste">
+    <label for="filtre-produit">Nom ou référence</label><input id="filtre-produit" type="search" name="q" value="{{ q }}" placeholder="Rechercher un produit">
+    <button class="btn" type="submit">Rechercher</button>{% if record or q %}<a href="{% url 'products' %}">Afficher tous les produits</a>{% endif %}
+  </form>
+  <div class="table-wrap"><table><thead><tr><th>Référence</th><th>Produit</th><th>Catégorie</th><th>Prix de vente</th>{% if active_membership.role != 'employee' %}<th>Coût d’achat</th>{% endif %}<th>Unités vendues</th><th>Chiffre d’affaires</th>{% if active_membership.role == 'admin' or active_membership.role == 'manager' or active_membership.role == 'director' %}<th><span class="visually-hidden">Action</span></th>{% endif %}</tr></thead>
+  <tbody>{% for p in rows %}<tr><td data-label="Référence">{{ p.sku }}</td><td data-label="Produit"><b>{{ p.name }}</b></td><td data-label="Catégorie">{{ p.category.name|default:'Non classé' }}</td><td data-label="Prix de vente">{{ p.sale_price|prix_unitaire }}</td>{% if active_membership.role != 'employee' %}<td data-label="Coût d’achat">{{ p.cost_price|prix_unitaire }}</td>{% endif %}<td data-label="Unités vendues">{{ p.qty|default:0 }}</td><td data-label="Chiffre d’affaires">{{ p.revenue|fcfa }}</td>{% if active_membership.role == 'admin' or active_membership.role == 'manager' or active_membership.role == 'director' %}<td data-label="Action"><a class="btn ghost small" href="{% url 'product_edit' p.pk %}">Modifier</a></td>{% endif %}</tr>
+  {% empty %}<tr><td colspan="8" class="empty-state">{% if record or q %}Aucun produit ne correspond à votre recherche.{% else %}Votre catalogue ne contient encore aucun produit.{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+  {% include 'components/pagination_liste.html' %}
+</section>{% endblock %}

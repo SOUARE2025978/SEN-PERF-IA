@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="260" viewBox="0 0 1400 260">
+  <title>Drapeau sénégalais sur le mât de la bannière</title>
+  <defs>
+    <clipPath id="tissu">
+      <path d="M1266.5 34.9 Q1273 40.1 1279.8 43.3 T1293.2 50.8 Q1300 55.2 1306.9 57.4 L1306.9 118.8 Q1300.5 115 1293.3 112.1 T1279.8 108.8 Q1272.8 105.7 1266.3 106.4 Z"/>
+    </clipPath>
+    <linearGradient id="plis">
+      <stop stop-color="#10221d" stop-opacity=".12"/>
+      <stop offset=".27" stop-color="#0b201b" stop-opacity=".18"/>
+      <stop offset=".4" stop-color="#ffffff" stop-opacity=".07"/>
+      <stop offset=".65" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#12362c" stop-opacity=".10"/>
+    </linearGradient>
+  <filter id="bord"><feGaussianBlur stdDeviation=".38"/></filter>
+  </defs>
+  <g filter="url(#bord)"><g clip-path="url(#tissu)">
+    <path fill="#e31b23" d="M1265 32h44v89h-44z"/>
+    <path fill="#fdef42" d="M1265 32h28.3v89H1265z"/>
+    <path fill="#00853f" d="M1265 32h14.9v89H1265z"/>
+    <g transform="matrix(.43 .09 0 .49 1286.55 79)">
+      <path fill="#00853f" d="M0 -14 3.14 -4.33 13.31 -4.33 5.09 1.65 8.23 11.33 0 5.35 -8.23 11.33 -5.09 1.65 -13.31 -4.33 -3.14 -4.33Z"/>
+    </g>
+    <path fill="url(#plis)" d="M1266 32h41v88h-41z"/>
+  </g>
+</g></svg>

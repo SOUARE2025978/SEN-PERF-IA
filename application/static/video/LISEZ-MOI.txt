@@ -1,0 +1,1 @@
+Les fichiers banniere-ca.webm et banniere-ca.mp4 contiennent la même séquence visuelle silencieuse. Les deux bannières les lisent automatiquement en boucle. Le navigateur sélectionne le premier format compatible. Si vous modifiez la vidéo, remplacez les deux versions ensemble.

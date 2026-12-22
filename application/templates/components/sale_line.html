@@ -1,0 +1,7 @@
+<div class="sale-line sale-editor">
+  <div class="sl-field sl-product"><label for="{{ item.product.id_for_label }}">{{ item.product.label }}</label>{{ item.product }}{{ item.product.errors }}</div>
+  <div class="sl-field sl-qty"><label for="{{ item.quantity.id_for_label }}">{{ item.quantity.label }}</label>{{ item.quantity }}{{ item.quantity.errors }}</div>
+  <div class="sl-field sl-price"><label for="{{ item.unit_price.id_for_label }}">{{ item.unit_price.label }}</label>{{ item.unit_price }}{{ item.unit_price.errors }}</div>
+  <label class="sl-remove" title="Retirer cet article de la vente">{{ item.DELETE }}<span>Retirer cet article</span></label>
+  <small class="stock-hint" aria-live="polite"></small>
+</div>

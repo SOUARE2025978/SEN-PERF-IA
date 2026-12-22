@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Page introuvable — SEN-PERF AI{% endblock %}
+{% block content %}{% include 'components/erreur.html' with code='404' titre='Page introuvable' texte="Cette adresse n’existe pas ou a été déplacée. Vérifiez le lien ou revenez à l’accueil." %}{% endblock %}
+{% block public %}<main class="pl-access erreur-public">{% include 'components/erreur.html' with code='404' titre='Page introuvable' texte="Cette adresse n’existe pas ou a été déplacée. Vérifiez le lien ou revenez à l’accueil." %}</main>{% endblock %}
